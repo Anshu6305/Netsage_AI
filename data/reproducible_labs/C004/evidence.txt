@@ -1,0 +1,10 @@
+! Evidence for C004 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+SW1# show interfaces gi0/2 trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gi0/2       on           802.1q         trunking      1
+SW3# show interfaces gi0/1 trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gi0/1       on           802.1q         trunking      99
+%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/1 (99), with SW1 GigabitEthernet0/2 (1).

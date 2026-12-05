@@ -1,0 +1,10 @@
+! NetSage AI evidence capture -- C025 (NAT / Missing inside/outside interface designation)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+R1# show ip nat statistics
+Total active translations: 0
+R1# show running-config | include ip nat
+ip nat inside source list 1 interface Serial0/1/0 overload
+R1# show ip interface brief | include GigabitEthernet0/0.10|Serial0/1/0
+GigabitEthernet0/0.10   192.168.10.1   YES manual up   up
+Serial0/1/0             203.0.113.1    YES manual up   up

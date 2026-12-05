@@ -1,0 +1,9 @@
+! NetSage AI evidence capture -- C014 (DNS / ACL blocking DNS (port 53))
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+R1# show access-lists 120
+Extended IP access list 120
+    10 permit tcp any any eq 80
+    20 permit tcp any any eq 443
+    30 permit icmp any any
+    40 deny ip any any (312 matches)

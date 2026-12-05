@@ -1,0 +1,9 @@
+! NetSage AI evidence capture -- C022 (ACL / ACL applied in wrong direction)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+R1# show ip interface gi0/0.30
+  Inbound  access list is 102
+  Outgoing access list is not set
+R1# show access-lists 102
+Extended IP access list 102
+    10 permit tcp any any established (0 matches)

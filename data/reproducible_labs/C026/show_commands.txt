@@ -1,0 +1,11 @@
+# Evidence-collection commands for C026
+# Run these on the devices named in topology.md once the fault is in place.
+
+show access-lists 1
+show ip nat translations
+
+# Next command NetSage recommends after the diagnosis:
+show access-lists 1
+
+# Verification command, after the fix:
+show access-lists 1  then  show ip nat translations

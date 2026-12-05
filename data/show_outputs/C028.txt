@@ -1,0 +1,8 @@
+! NetSage AI evidence capture -- C028 (NAT / NAT overload rule references wrong outside interface)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+R1# show running-config | include ip nat inside source
+ip nat inside source list 1 interface Serial0/2/0 overload
+R1# show ip interface brief | include Serial
+Serial0/1/0             203.0.113.1     YES manual up                    up
+Serial0/2/0             unassigned      YES unset  administratively down down

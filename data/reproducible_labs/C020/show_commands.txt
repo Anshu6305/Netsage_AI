@@ -1,0 +1,12 @@
+# Evidence-collection commands for C020
+# Run these on the devices named in topology.md once the fault is in place.
+
+show running-config | section router ospf
+show ip route
+show ip ospf neighbor
+
+# Next command NetSage recommends after the diagnosis:
+show ip ospf interface brief
+
+# Verification command, after the fix:
+show ip ospf neighbor  then  show ip route (on R2)

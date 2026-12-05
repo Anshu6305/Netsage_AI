@@ -1,0 +1,13 @@
+# Evidence-collection commands for C013
+# Run these on the devices named in topology.md once the fault is in place.
+
+show ip dhcp pool VLAN10-POOL
+nslookup fileserver.corp.local
+show ip
+ping 192.168.99.10
+
+# Next command NetSage recommends after the diagnosis:
+show running-config | section ip dhcp pool VLAN10-POOL
+
+# Verification command, after the fix:
+PC-G> ipconfig /renew  then  PC-G> nslookup fileserver.corp.local

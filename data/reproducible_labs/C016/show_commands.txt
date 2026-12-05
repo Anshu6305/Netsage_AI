@@ -1,0 +1,11 @@
+# Evidence-collection commands for C016
+# Run these on the devices named in topology.md once the fault is in place.
+
+show ip
+ping 192.168.99.5
+
+# Next command NetSage recommends after the diagnosis:
+show ip (on a working DHCP client, to read the correct DNS server address)
+
+# Verification command, after the fix:
+PC-I> nslookup fileserver.corp.local

@@ -1,0 +1,6 @@
+! NetSage AI evidence capture -- C027 (NAT / Static NAT port conflict)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+R1# show running-config | include ip nat inside source static
+ip nat inside source static tcp 192.168.99.20 80 203.0.113.1 80
+ip nat inside source static tcp 192.168.99.30 80 203.0.113.1 80

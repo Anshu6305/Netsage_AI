@@ -1,0 +1,12 @@
+# Evidence-collection commands for C025
+# Run these on the devices named in topology.md once the fault is in place.
+
+show ip nat statistics
+show running-config | include ip nat
+show ip interface brief | include GigabitEthernet0/0.10|Serial0/1/0
+
+# Next command NetSage recommends after the diagnosis:
+show ip nat statistics
+
+# Verification command, after the fix:
+show ip nat translations

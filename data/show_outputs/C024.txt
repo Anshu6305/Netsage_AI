@@ -1,0 +1,8 @@
+! NetSage AI evidence capture -- C024 (ACL / ACL applied to wrong interface)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+R1# show running-config | include interface|ip access-group
+interface GigabitEthernet0/0.10
+ ip access-group 104 in
+interface GigabitEthernet0/0.50
+!--- no access-group applied ---

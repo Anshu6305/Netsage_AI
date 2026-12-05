@@ -1,0 +1,9 @@
+! NetSage AI evidence capture -- C007 (Gateway / Duplicate gateway IP)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+R1# show arp
+Protocol  Address          Age(min)  Hardware Addr     Type   Interface
+Internet  192.168.30.1     -         00E0.F7B2.0A01    ARPA   GigabitEthernet0/0.30
+PC-D> arp -a
+192.168.30.1     00-e0-f7-b2-0a-01
+192.168.30.1     00-1a-2b-3c-4d-5e   <-- duplicate reply logged intermittently

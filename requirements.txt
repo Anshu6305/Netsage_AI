@@ -1,0 +1,16 @@
+# NetSage AI - runtime dependencies
+# Install with:  pip install -r requirements.txt
+
+# --- core (required) -------------------------------------------------
+pandas>=2.0
+openpyxl>=3.1
+python-dotenv>=1.0
+streamlit>=1.36        # st.page_link and the multipage `pages/` layout
+
+# --- AI providers (optional; install the one you intend to use) ------
+# The project runs fully in "mock" provider mode without either of these.
+openai>=1.30 ; python_version >= "3.8"
+anthropic>=0.34 ; python_version >= "3.8"
+
+# --- testing ---------------------------------------------------------
+pytest>=8.0

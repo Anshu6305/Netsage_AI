@@ -1,0 +1,109 @@
+Please perform this exact Packet Tracer test for the NetSage AI troubleshooting pipeline:
+
+1. Create a topology with:
+
+   * 1 × Cisco 1841 Router
+   * 1 × Cisco 2960-24TT Switch
+   * 1 × PC
+   * Connect PC → Switch → Router using Copper Straight-Through cables.
+   * Use Router Fa0/0 for the LAN connection.
+
+2. Configure the router:
+
+```text
+enable
+configure terminal
+
+interface fastethernet 0/0
+ip address 192.168.10.1 255.255.255.0
+no shutdown
+exit
+
+ip dhcp pool TESTPOOL
+network 192.168.10.0 255.255.255.0
+default-router 192.168.10.1
+exit
+
+end
+```
+
+3. On the PC, go to:
+   Desktop → IP Configuration → DHCP
+
+   Confirm that DHCP works and the PC receives an IP such as:
+
+   * IP: 192.168.10.x
+   * Mask: 255.255.255.0
+   * Gateway: 192.168.10.1
+
+4. Now intentionally break DHCP on the router:
+
+```text
+enable
+configure terminal
+no service dhcp
+end
+```
+
+5. On the PC, go back to IP Configuration and select DHCP again. Confirm that it shows:
+
+```text
+DHCP request failed.
+```
+
+6. On the router, capture the output of:
+
+```text
+show running-config | include dhcp
+```
+
+It should contain:
+
+```text
+no service dhcp
+ip dhcp pool TESTPOOL
+```
+
+7. Then run:
+
+```text
+show ip dhcp pool
+```
+
+Capture that output too.
+
+8. Open NetSage AI → + New Case and enter:
+
+Symptom:
+
+```text
+PC cannot obtain an IP address via DHCP; DHCP request fails.
+```
+
+Topology:
+
+```text
+R1 Fa0/0 is 192.168.10.1/24. R1 is configured with DHCP pool TESTPOOL for the 192.168.10.0/24 network. PC0 is connected through SW1 to R1 Fa0/0.
+```
+
+Paste the REAL Packet Tracer outputs from steps 6 and 7 into the Show-command evidence field.
+
+9. Click Run Diagnosis.
+
+Expected result:
+
+```text
+[critical] DHCP service appears to be globally disabled.
+```
+
+Also check the AI Diagnosis section. If no LLM/API key is configured, it is expected to say that live AI diagnosis is unavailable and only deterministic findings are being shown.
+
+Please send me screenshots of:
+
+* The PC successfully receiving DHCP before the fault
+* The PC showing "DHCP request failed" after the fault
+* The router CLI outputs
+* The final NetSage diagnosis
+
+
+i have also given the screenshots

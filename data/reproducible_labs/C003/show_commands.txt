@@ -1,0 +1,12 @@
+# Evidence-collection commands for C003
+# Run these on the devices named in topology.md once the fault is in place.
+
+show interfaces fa0/8 switchport
+show vlan brief
+ipconfig /all
+
+# Next command NetSage recommends after the diagnosis:
+show mac address-table interface fa0/8
+
+# Verification command, after the fix:
+show interfaces fa0/8 switchport

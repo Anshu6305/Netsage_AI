@@ -1,0 +1,7 @@
+! Evidence for C012 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+R1# show ip dhcp pool
+(no pools shown -- service inactive)
+R1# show running-config | include dhcp
+no service dhcp

@@ -1,0 +1,609 @@
+NetSage AI - Deterministic Rule Checker Report
+==============================================================
+Plain Python checks. No AI involved at any point.
+Status vocabulary: FAIL = rule violated | PASS = rule satisfied |
+                   SKIPPED = the evidence needed was not supplied.
+Cases evaluated: 33 + 1 healthy control
+Findings: 21 FAIL, 41 PASS, 380 SKIPPED
+Violations by rule: acl_not_applied=2, dhcp_pool_mismatch=1, dhcp_service_disabled=2, dns_config=2, duplicate_ip=1, gateway_mismatch=2, interface_down=2, missing_route=3, missing_vlan=2, nat_designation=1, nat_interface_reference=1, trunk_mismatch=1, wrong_mask=1
+Control case false positives: 0 (OK)
+
+
+[PT-DHCP-001] DHCP - DHCP service globally disabled
+    evidence parsed: Router: show ip interface brief, Router: show running-config | include dhcp, Router: show ip dhcp pool
+    FAIL=1  PASS=4  SKIPPED=8
+    -> [FAIL   ][CRITICAL] (dhcp_service_disabled) DHCP service appears to be globally disabled on this device (`no service dhcp`). The router will silently ignore every DHCP DISCOVER broadcast on every interface. Pool TESTPOOL is still configured, which is why the pool itself looks healthy - the service that would answer DISCOVER messages is switched off one line above it.
+           observed: no service dhcp
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [PASS   ][INFO    ] (dhcp_pool_mismatch) The DHCP pool's network, default-router and utilisation are all consistent.
+    -> [PASS   ][INFO    ] (dns_config) The observed DNS server configuration points at a reachable private-range resolver.
+    -> [PASS   ][INFO    ] (duplicate_ip) All 1 observed IPv4 addresses are uniquely owned.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [PASS   ][INFO    ] (interface_down) All in-use interfaces with reported status are up. 2 unused, unaddressed interface(s) are shut down; that is their default state, not a fault.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C001] VLAN - VLAN not created on switch
+    evidence parsed: SW1: show vlan brief, SW1: show interfaces fa0/5 switchport, PC-A: show ip
+    FAIL=2  PASS=2  SKIPPED=9
+    -> [FAIL   ][HIGH    ] (missing_vlan) SW1 FastEthernet0/5 is an access port for VLAN 20, but VLAN 20 is not in SW1's VLAN database [1, 10]. The port stays operationally inactive until the VLAN is created.
+           observed: SW1 FastEthernet0/5 access vlan=20; SW1 vlan database=[1, 10]
+    -> [FAIL   ][MEDIUM  ] (interface_down) SW1 FastEthernet0/5 is 'down'.
+           observed: SW1 FastEthernet0/5 status=down
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [PASS   ][INFO    ] (duplicate_ip) All 1 observed IPv4 addresses are uniquely owned.
+    -> [PASS   ][INFO    ] (gateway_mismatch) Every observed host gateway matches its VLAN gateway and is on-subnet.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C002] VLAN - VLAN not allowed on trunk
+    evidence parsed: SW1: show interfaces trunk, SW1: show vlan brief, SW1: show interfaces fa0/12 switchport
+    FAIL=1  PASS=2  SKIPPED=10
+    -> [FAIL   ][HIGH    ] (missing_vlan) Trunk SW1 GigabitEthernet0/1 does not allow VLAN(s) [30], which are in use by access ports in this snapshot. Their traffic is pruned at the trunk.
+           observed: SW1 GigabitEthernet0/1 allowed vlans=[1, 10, 20]; access-port vlans in use=[30]
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [PASS   ][INFO    ] (interface_down) All in-use interfaces with reported status are up.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [PASS   ][INFO    ] (trunk_mismatch) All 1 observed trunk endpoints agree on the native VLAN.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C003] VLAN - Access port assigned wrong VLAN
+    evidence parsed: SW1: show interfaces fa0/8 switchport, SW1: show vlan brief, PC-B: ipconfig /all
+    FAIL=0  PASS=3  SKIPPED=10
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [PASS   ][INFO    ] (duplicate_ip) All 1 observed IPv4 addresses are uniquely owned.
+    -> [PASS   ][INFO    ] (gateway_mismatch) Every observed host gateway matches its VLAN gateway and is on-subnet.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [PASS   ][INFO    ] (missing_vlan) Every access-port VLAN exists locally and is carried on the trunks.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C004] VLAN - Native VLAN mismatch on trunk
+    evidence parsed: SW1: show interfaces gi0/2 trunk, SW3: show interfaces gi0/1 trunk
+    FAIL=1  PASS=1  SKIPPED=11
+    -> [FAIL   ][MEDIUM  ] (trunk_mismatch) The two ends of the trunk are configured with different native VLANs. Untagged frames arriving on one side are placed in a different VLAN on the other, which leaks traffic between VLANs and breaks untagged connectivity.
+           observed: %CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/1 (99), with SW1 GigabitEthernet0/2 (1). | SW1 GigabitEthernet0/2 native=1, SW3 GigabitEthernet0/1 native=99
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [PASS   ][INFO    ] (interface_down) All in-use interfaces with reported status are up.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C005] Gateway - Wrong default gateway on host
+    evidence parsed: PC-C: show ip, PC-C: ping 192.168.10.254, PC-C: ping 192.168.10.1, R1: show ip interface brief, R1: show running-config interface gi0/0.10
+    FAIL=1  PASS=3  SKIPPED=9
+    -> [FAIL   ][HIGH    ] (gateway_mismatch) Host PC-C points at gateway 192.168.10.254, but the real VLAN 10 gateway is 192.168.10.1 (R1 GigabitEthernet0/0.10). Off-subnet traffic will be sent to an address that does not answer.
+           observed: PC-C default gateway=192.168.10.254; R1 GigabitEthernet0/0.10 ip=192.168.10.1
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [PASS   ][INFO    ] (duplicate_ip) All 3 observed IPv4 addresses are uniquely owned.
+    -> [PASS   ][INFO    ] (interface_down) All in-use interfaces with reported status are up.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [PASS   ][INFO    ] (wrong_mask) All 1 host masks match their VLAN gateway mask.
+
+[C006] Gateway - Gateway subinterface down
+    evidence parsed: R1: show ip interface brief
+    FAIL=1  PASS=1  SKIPPED=11
+    -> [FAIL   ][CRITICAL] (interface_down) R1 GigabitEthernet0/0.10 is 'administratively down' - shut down in configuration, not a physical fault (this is a gateway interface).
+           observed: R1 GigabitEthernet0/0.10 status=administratively down protocol=down
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [PASS   ][INFO    ] (duplicate_ip) All 2 observed IPv4 addresses are uniquely owned.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C007] Gateway - Duplicate gateway IP
+    evidence parsed: R1: show arp, PC-D: arp -a
+    FAIL=1  PASS=0  SKIPPED=12
+    -> [FAIL   ][HIGH    ] (duplicate_ip) ARP evidence shows 2 distinct MAC addresses answering for 192.168.30.1. This is a live IP address conflict.
+           observed: Internet  192.168.30.1     -         00E0.F7B2.0A01    ARPA   GigabitEthernet0/0.30 | 192.168.30.1     00-e0-f7-b2-0a-01 | 192.168.30.1     00-1a-2b-3c-4d-5e   <-- duplicate reply logged intermittently
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C008] Gateway - Gateway on wrong subnet (mask mismatch)
+    evidence parsed: PC-E: show ip, R1: show running-config interface gi0/0.40
+    FAIL=1  PASS=2  SKIPPED=10
+    -> [FAIL   ][MEDIUM  ] (wrong_mask) Host PC-E uses mask 255.255.255.192 while the VLAN 40 gateway (R1 GigabitEthernet0/0.40) uses 255.255.255.0. The host therefore computes a different local subnet than the router and will mis-route its own traffic.
+           observed: PC-E mask=255.255.255.192; R1 GigabitEthernet0/0.40 mask=255.255.255.0
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [PASS   ][INFO    ] (duplicate_ip) All 2 observed IPv4 addresses are uniquely owned.
+    -> [PASS   ][INFO    ] (gateway_mismatch) Every observed host gateway matches its VLAN gateway and is on-subnet.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+
+[C009] DHCP - DHCP pool exhausted
+    evidence parsed: R1: show ip dhcp pool VLAN20-POOL
+    FAIL=0  PASS=2  SKIPPED=11
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [PASS   ][INFO    ] (dhcp_pool_mismatch) The DHCP pool's network, default-router and utilisation are all consistent.
+    -> [PASS   ][INFO    ] (dhcp_service_disabled) DHCP configuration is present and the service is not globally disabled.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C010] DHCP - DHCP pool network mismatch
+    evidence parsed: R1: show ip dhcp pool VLAN30-POOL, R1: show ip dhcp binding, PC-F: show ip, R1: show running-config interface gi0/0.30
+    FAIL=2  PASS=2  SKIPPED=9
+    -> [FAIL   ][HIGH    ] (dhcp_pool_mismatch) The DHCP pool serves 192.168.13.0/24 but the gateway interface on this segment (R1 GigabitEthernet0/0.30) is 192.168.30.1 on 192.168.30.0/24. Clients will lease addresses from a subnet their own gateway is not on.
+           observed: pool network=192.168.13.0/24; R1 GigabitEthernet0/0.30=192.168.30.1/255.255.255.0
+    -> [FAIL   ][HIGH    ] (gateway_mismatch) Host PC-F's gateway 192.168.30.1 is outside its own subnet 192.168.13.0/24. The host cannot ARP for a gateway it does not consider local.
+           observed: PC-F ip=192.168.13.10 mask=255.255.255.0 gateway=192.168.30.1
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [PASS   ][INFO    ] (dhcp_service_disabled) DHCP configuration is present and the service is not globally disabled.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [PASS   ][INFO    ] (duplicate_ip) All 2 observed IPv4 addresses are uniquely owned.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C011] DHCP - Missing ip helper-address for relayed DHCP
+    evidence parsed: R1: show running-config interface gi0/0.40, R1: show ip interface brief
+    FAIL=0  PASS=2  SKIPPED=11
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [PASS   ][INFO    ] (duplicate_ip) All 2 observed IPv4 addresses are uniquely owned.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [PASS   ][INFO    ] (interface_down) All in-use interfaces with reported status are up.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C012] DHCP - DHCP service disabled
+    evidence parsed: R1: show ip dhcp pool, R1: show running-config | include dhcp
+    FAIL=1  PASS=0  SKIPPED=12
+    -> [FAIL   ][CRITICAL] (dhcp_service_disabled) DHCP service appears to be globally disabled on this device (`no service dhcp`). The router will silently ignore every DHCP DISCOVER broadcast on every interface.
+           observed: no service dhcp
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C013] DNS - Wrong DNS server pushed via DHCP
+    evidence parsed: R1: show ip dhcp pool VLAN10-POOL, PC-G: nslookup fileserver.corp.local, PC-G: show ip, PC-G: ping 192.168.99.10
+    FAIL=1  PASS=3  SKIPPED=9
+    -> [FAIL   ][MEDIUM  ] (dns_config) The DHCP pool hands out DNS server 8.8.8.8, which is a public address. In a closed lab topology with no internet path, every client that leases from this pool will be unable to resolve any name.
+           observed: dns-server         : 8.8.8.8
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [PASS   ][INFO    ] (dhcp_service_disabled) DHCP configuration is present and the service is not globally disabled.
+    -> [PASS   ][INFO    ] (duplicate_ip) All 1 observed IPv4 addresses are uniquely owned.
+    -> [PASS   ][INFO    ] (gateway_mismatch) Every observed host gateway matches its VLAN gateway and is on-subnet.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C014] DNS - ACL blocking DNS (port 53)
+    evidence parsed: R1: show access-lists 120
+    FAIL=0  PASS=0  SKIPPED=13
+    -> [SKIPPED][INFO    ] (acl_not_applied) An access list is defined but no interface binding evidence was supplied, so whether it is applied cannot be determined.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C015] DNS - Wrong A record / typo in DNS zone
+    evidence parsed: DNS-SRV: show hosts, PC-H: nslookup intranet.corp.local, PC-H: ping 192.168.99.20, PC-H: ping 192.168.99.2
+    FAIL=0  PASS=0  SKIPPED=13
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C016] DNS - Stale static DNS on client
+    evidence parsed: PC-I: show ip, PC-I: ping 192.168.99.5
+    FAIL=1  PASS=0  SKIPPED=12
+    -> [FAIL   ][MEDIUM  ] (dns_config) The host is configured with DNS server 192.168.99.5, and the supplied evidence shows that address does not answer. Name resolution will fail for this host while hosts using a working resolver are unaffected.
+           observed: DNS Server..............: 192.168.99.5 | Request timed out. (4/4 lost) -- host retired
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C017] Routing - Missing static route
+    evidence parsed: R1: show ip route
+    FAIL=1  PASS=0  SKIPPED=12
+    -> [FAIL   ][HIGH    ] (missing_route) R1 has no route to 203.0.113.0/24. Traffic for that network is dropped or sent to a default route that cannot deliver it.
+           observed: R1 route table=['10.0.0.0/30', '192.168.10.0/24', '192.168.20.0/24']; expected 203.0.113.0/24 absent
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C018] Routing - OSPF neighbor down - network statement mismatch
+    evidence parsed: R1: show running-config | section router ospf, R2: show running-config | section router ospf, R1: show ip route
+    FAIL=1  PASS=1  SKIPPED=11
+    -> [FAIL   ][HIGH    ] (missing_route) R1 has no route to 203.0.113.0/24. Traffic for that network is dropped or sent to a default route that cannot deliver it.
+           observed: R1 route table=['10.0.0.0/30', '192.168.10.0/24']; expected 203.0.113.0/24 absent
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [PASS   ][INFO    ] (dhcp_pool_mismatch) The DHCP pool's network, default-router and utilisation are all consistent.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C019] Routing - Wrong next-hop on static route
+    evidence parsed: R1: show ip route static, R1: ping 10.0.0.6
+    FAIL=0  PASS=0  SKIPPED=13
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C020] Routing - Passive-interface suppressing updates
+    evidence parsed: R1: show running-config | section router ospf, R2: show ip route
+    FAIL=1  PASS=1  SKIPPED=11
+    -> [FAIL   ][HIGH    ] (missing_route) R2 has no route to 192.168.20.0/24. Traffic for that network is dropped or sent to a default route that cannot deliver it.
+           observed: R2 route table=['10.0.0.0/30', '203.0.113.0/24']; expected 192.168.20.0/24 absent
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [PASS   ][INFO    ] (dhcp_pool_mismatch) The DHCP pool's network, default-router and utilisation are all consistent.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C021] ACL - Missing permit entry (implicit deny)
+    evidence parsed: R1: show access-lists 101
+    FAIL=0  PASS=0  SKIPPED=13
+    -> [SKIPPED][INFO    ] (acl_not_applied) An access list is defined but no interface binding evidence was supplied, so whether it is applied cannot be determined.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C022] ACL - ACL applied in wrong direction
+    evidence parsed: R1: show ip interface gi0/0.30, R1: show access-lists 102
+    FAIL=1  PASS=0  SKIPPED=12
+    -> [FAIL   ][HIGH    ] (acl_not_applied) Access list 102 is defined with rules, but the interface reports no access list bound in that direction. The rules are inert - traffic the ACL is meant to control passes unfiltered.
+           observed: Outgoing access list is not set
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C023] ACL - ACL statement ordering blocks intended traffic
+    evidence parsed: R1: show access-lists 103
+    FAIL=0  PASS=0  SKIPPED=13
+    -> [SKIPPED][INFO    ] (acl_not_applied) An access list is defined but no interface binding evidence was supplied, so whether it is applied cannot be determined.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C024] ACL - ACL applied to wrong interface
+    evidence parsed: R1: show running-config | include interface|ip access-group
+    FAIL=0  PASS=0  SKIPPED=13
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C025] NAT - Missing inside/outside interface designation
+    evidence parsed: R1: show running-config | include ip nat, R1: show ip interface brief | include GigabitEthernet0/0.10|Serial0/1/0
+    FAIL=1  PASS=3  SKIPPED=9
+    -> [FAIL   ][HIGH    ] (nat_designation) A NAT translation rule is configured, but no interface is marked `ip nat inside and outside`. Without both designations the router never applies the translation, so inside hosts reach nothing beyond the edge.
+           observed: R1# show ip nat statistics; R1# show running-config | include ip nat; ip nat inside source list 1 interface Serial0/1/0 overload
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [PASS   ][INFO    ] (duplicate_ip) All 2 observed IPv4 addresses are uniquely owned.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [PASS   ][INFO    ] (interface_down) All in-use interfaces with reported status are up.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [PASS   ][INFO    ] (nat_interface_reference) Every NAT overload rule (1) points at an interface that is up and addressed.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C026] NAT - NAT ACL wildcard mask typo
+    evidence parsed: R1: show access-lists 1, R1: show ip nat translations
+    FAIL=0  PASS=0  SKIPPED=13
+    -> [SKIPPED][INFO    ] (acl_not_applied) An access list is defined but no interface binding evidence was supplied, so whether it is applied cannot be determined.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) NAT text present but no translation rule to evaluate.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C027] NAT - Static NAT port conflict
+    evidence parsed: R1: show running-config | include ip nat inside source static
+    FAIL=0  PASS=0  SKIPPED=13
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) Whether the NAT interface designations exist cannot be determined: the running-config was filtered too narrowly for `ip nat inside` / `ip nat outside` interface lines to appear. Reporting this as a fault would be a guess, so it is left inconclusive.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C028] NAT - NAT overload rule references wrong outside interface
+    evidence parsed: R1: show running-config | include ip nat inside source, R1: show ip interface brief | include Serial
+    FAIL=1  PASS=2  SKIPPED=10
+    -> [FAIL   ][HIGH    ] (nat_interface_reference) The NAT overload rule translates to Serial0/2/0, but that interface is 'administratively down' and has no IP address. No usable global address is available, so translations never form and inside hosts get no outside connectivity.
+           observed: rule -> interface Serial0/2/0; R1 Serial0/2/0 status=administratively down ip=unassigned
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [PASS   ][INFO    ] (duplicate_ip) All 1 observed IPv4 addresses are uniquely owned.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [PASS   ][INFO    ] (interface_down) All in-use interfaces with reported status are up. 1 unused, unaddressed interface(s) are shut down; that is their default state, not a fault.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) Whether the NAT interface designations exist cannot be determined: the running-config was filtered too narrowly for `ip nat inside` / `ip nat outside` interface lines to appear. Reporting this as a fault would be a guess, so it is left inconclusive.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C029] Wireless - Security/passphrase mismatch
+    evidence parsed: AP: show running-config
+    FAIL=0  PASS=0  SKIPPED=13
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C030] Wireless - SSID mismatch with hidden network
+    evidence parsed: AP: show running-config
+    FAIL=0  PASS=0  SKIPPED=13
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C031] Wireless - SSID mapped to wrong VLAN
+    evidence parsed: AP: show running-config
+    FAIL=0  PASS=0  SKIPPED=13
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[C032] Wireless - Guest SSID not isolated from internal VLAN
+    evidence parsed: R1: show ip interface gi0/0.50, R1: show access-lists 150
+    FAIL=1  PASS=0  SKIPPED=12
+    -> [FAIL   ][HIGH    ] (acl_not_applied) Access list 150 is defined with rules, but the interface reports no access list bound in that direction. The rules are inert - traffic the ACL is meant to control passes unfiltered.
+           observed: Inbound  access list is not set
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (duplicate_ip) No host addressing or ARP evidence available to compare.
+    -> [SKIPPED][INFO    ] (gateway_mismatch) No host default-gateway evidence available.
+    -> [SKIPPED][INFO    ] (interface_down) No interface status evidence available.
+    -> [SKIPPED][INFO    ] (missing_route) No expected-route baseline declared for this snapshot.
+    -> [SKIPPED][INFO    ] (missing_vlan) No VLAN database or trunk evidence available.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [SKIPPED][INFO    ] (trunk_mismatch) No trunk detail in the supplied output.
+    -> [SKIPPED][INFO    ] (wrong_mask) No host/gateway mask pair available to compare.
+
+[CTRL-000] Control - Healthy control topology (no fault present)
+    evidence parsed: R1: show ip interface brief, R1: show running-config interface gi0/0.10, R1: show running-config interface gi0/0.20, R1: show ip route, SW1: show vlan brief, SW1: show interfaces fa0/5 switchport, SW1: show interfaces trunk, PC-A: show ip, R1: show arp
+    FAIL=0  PASS=7  SKIPPED=6
+    -> [SKIPPED][INFO    ] (acl_not_applied) No access-list evidence in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_pool_mismatch) No DHCP pool detail in the supplied output.
+    -> [SKIPPED][INFO    ] (dhcp_service_disabled) No DHCP configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (dns_config) No DNS configuration in the supplied output.
+    -> [PASS   ][INFO    ] (duplicate_ip) All 3 observed IPv4 addresses are uniquely owned.
+    -> [PASS   ][INFO    ] (gateway_mismatch) Every observed host gateway matches its VLAN gateway and is on-subnet.
+    -> [PASS   ][INFO    ] (interface_down) All in-use interfaces with reported status are up.
+    -> [PASS   ][INFO    ] (missing_route) All 3 expected networks are present in the routing tables.
+    -> [PASS   ][INFO    ] (missing_vlan) Every access-port VLAN exists locally and is carried on the trunks.
+    -> [SKIPPED][INFO    ] (nat_designation) No NAT configuration in the supplied output.
+    -> [SKIPPED][INFO    ] (nat_interface_reference) No NAT overload rule referencing an interface.
+    -> [PASS   ][INFO    ] (trunk_mismatch) All 1 observed trunk endpoints agree on the native VLAN.
+    -> [PASS   ][INFO    ] (wrong_mask) All 1 host masks match their VLAN gateway mask.

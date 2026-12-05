@@ -1,0 +1,18 @@
+! Evidence for C001 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+SW1# show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4
+10   SALES                            active    Fa0/6, Fa0/7
+SW1# show interfaces fa0/5 switchport
+Name: Fa0/5
+Switchport: Enabled
+Administrative Mode: static access
+Operational Mode: down
+Access Mode VLAN: 20 (Inactive)
+PC-A> show ip
+IP Address......................: 192.168.20.10
+Subnet Mask.....................: 255.255.255.0
+Default Gateway.................: 192.168.20.1

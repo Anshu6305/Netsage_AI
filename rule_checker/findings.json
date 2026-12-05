@@ -1,0 +1,3980 @@
+[
+  {
+    "check": "dhcp_service_disabled",
+    "status": "FAIL",
+    "severity": "CRITICAL",
+    "evidence": "no service dhcp",
+    "message": "DHCP service appears to be globally disabled on this device (`no service dhcp`). The router will silently ignore every DHCP DISCOVER broadcast on every interface. Pool TESTPOOL is still configured, which is why the pool itself looks healthy - the service that would answer DISCOVER messages is switched off one line above it.",
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "validated 1 pool assertions",
+    "message": "The DHCP pool's network, default-router and utilisation are all consistent.",
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001"
+  },
+  {
+    "check": "dns_config",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "checked 1 DNS assertions",
+    "message": "The observed DNS server configuration points at a reachable private-range resolver.",
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "checked 1 addresses across 0 hosts and 3 interfaces",
+    "message": "All 1 observed IPv4 addresses are uniquely owned.",
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001"
+  },
+  {
+    "check": "interface_down",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "evaluated 3 interfaces",
+    "message": "All in-use interfaces with reported status are up. 2 unused, unaddressed interface(s) are shut down; that is their default state, not a fault.",
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "evidence": "SW1 FastEthernet0/5 access vlan=20; SW1 vlan database=[1, 10]",
+    "message": "SW1 FastEthernet0/5 is an access port for VLAN 20, but VLAN 20 is not in SW1's VLAN database [1, 10]. The port stays operationally inactive until the VLAN is created.",
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001"
+  },
+  {
+    "check": "interface_down",
+    "status": "FAIL",
+    "severity": "MEDIUM",
+    "evidence": "SW1 FastEthernet0/5 status=down",
+    "message": "SW1 FastEthernet0/5 is 'down'.",
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "checked 1 addresses across 1 hosts and 1 interfaces",
+    "message": "All 1 observed IPv4 addresses are uniquely owned.",
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "validated 1 gateway assertions",
+    "message": "Every observed host gateway matches its VLAN gateway and is on-subnet.",
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "evidence": "SW1 GigabitEthernet0/1 allowed vlans=[1, 10, 20]; access-port vlans in use=[30]",
+    "message": "Trunk SW1 GigabitEthernet0/1 does not allow VLAN(s) [30], which are in use by access ports in this snapshot. Their traffic is pruned at the trunk.",
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002"
+  },
+  {
+    "check": "interface_down",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "evaluated 1 interfaces",
+    "message": "All in-use interfaces with reported status are up.",
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "SW1 GigabitEthernet0/1 native=1",
+    "message": "All 1 observed trunk endpoints agree on the native VLAN.",
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "checked 1 addresses across 1 hosts and 1 interfaces",
+    "message": "All 1 observed IPv4 addresses are uniquely owned.",
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "validated 1 gateway assertions",
+    "message": "Every observed host gateway matches its VLAN gateway and is on-subnet.",
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "evaluated 1 VLAN assertions",
+    "message": "Every access-port VLAN exists locally and is carried on the trunks.",
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "FAIL",
+    "severity": "MEDIUM",
+    "evidence": "%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/1 (99), with SW1 GigabitEthernet0/2 (1). | SW1 GigabitEthernet0/2 native=1, SW3 GigabitEthernet0/1 native=99",
+    "message": "The two ends of the trunk are configured with different native VLANs. Untagged frames arriving on one side are placed in a different VLAN on the other, which leaks traffic between VLANs and breaks untagged connectivity.",
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004"
+  },
+  {
+    "check": "interface_down",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "evaluated 3 interfaces",
+    "message": "All in-use interfaces with reported status are up.",
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "evidence": "PC-C default gateway=192.168.10.254; R1 GigabitEthernet0/0.10 ip=192.168.10.1",
+    "message": "Host PC-C points at gateway 192.168.10.254, but the real VLAN 10 gateway is 192.168.10.1 (R1 GigabitEthernet0/0.10). Off-subnet traffic will be sent to an address that does not answer.",
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "checked 3 addresses across 1 hosts and 3 interfaces",
+    "message": "All 3 observed IPv4 addresses are uniquely owned.",
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005"
+  },
+  {
+    "check": "interface_down",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "evaluated 3 interfaces",
+    "message": "All in-use interfaces with reported status are up.",
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "compared 1 host/gateway pairs",
+    "message": "All 1 host masks match their VLAN gateway mask.",
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005"
+  },
+  {
+    "check": "interface_down",
+    "status": "FAIL",
+    "severity": "CRITICAL",
+    "evidence": "R1 GigabitEthernet0/0.10 status=administratively down protocol=down",
+    "message": "R1 GigabitEthernet0/0.10 is 'administratively down' - shut down in configuration, not a physical fault (this is a gateway interface).",
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "checked 2 addresses across 0 hosts and 3 interfaces",
+    "message": "All 2 observed IPv4 addresses are uniquely owned.",
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "evidence": "Internet  192.168.30.1     -         00E0.F7B2.0A01    ARPA   GigabitEthernet0/0.30 | 192.168.30.1     00-e0-f7-b2-0a-01 | 192.168.30.1     00-1a-2b-3c-4d-5e   <-- duplicate reply logged intermittently",
+    "message": "ARP evidence shows 2 distinct MAC addresses answering for 192.168.30.1. This is a live IP address conflict.",
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "FAIL",
+    "severity": "MEDIUM",
+    "evidence": "PC-E mask=255.255.255.192; R1 GigabitEthernet0/0.40 mask=255.255.255.0",
+    "message": "Host PC-E uses mask 255.255.255.192 while the VLAN 40 gateway (R1 GigabitEthernet0/0.40) uses 255.255.255.0. The host therefore computes a different local subnet than the router and will mis-route its own traffic.",
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "checked 2 addresses across 1 hosts and 1 interfaces",
+    "message": "All 2 observed IPv4 addresses are uniquely owned.",
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "validated 2 gateway assertions",
+    "message": "Every observed host gateway matches its VLAN gateway and is on-subnet.",
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "validated 1 pool assertions",
+    "message": "The DHCP pool's network, default-router and utilisation are all consistent.",
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "R1# show ip dhcp pool VLAN20-POOL",
+    "message": "DHCP configuration is present and the service is not globally disabled.",
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "evidence": "pool network=192.168.13.0/24; R1 GigabitEthernet0/0.30=192.168.30.1/255.255.255.0",
+    "message": "The DHCP pool serves 192.168.13.0/24 but the gateway interface on this segment (R1 GigabitEthernet0/0.30) is 192.168.30.1 on 192.168.30.0/24. Clients will lease addresses from a subnet their own gateway is not on.",
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "evidence": "PC-F ip=192.168.13.10 mask=255.255.255.0 gateway=192.168.30.1",
+    "message": "Host PC-F's gateway 192.168.30.1 is outside its own subnet 192.168.13.0/24. The host cannot ARP for a gateway it does not consider local.",
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "R1# show ip dhcp pool VLAN30-POOL",
+    "message": "DHCP configuration is present and the service is not globally disabled.",
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "checked 2 addresses across 1 hosts and 1 interfaces",
+    "message": "All 2 observed IPv4 addresses are uniquely owned.",
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "checked 2 addresses across 0 hosts and 2 interfaces",
+    "message": "All 2 observed IPv4 addresses are uniquely owned.",
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011"
+  },
+  {
+    "check": "interface_down",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "evaluated 2 interfaces",
+    "message": "All in-use interfaces with reported status are up.",
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "FAIL",
+    "severity": "CRITICAL",
+    "evidence": "no service dhcp",
+    "message": "DHCP service appears to be globally disabled on this device (`no service dhcp`). The router will silently ignore every DHCP DISCOVER broadcast on every interface.",
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012"
+  },
+  {
+    "check": "dns_config",
+    "status": "FAIL",
+    "severity": "MEDIUM",
+    "evidence": "dns-server         : 8.8.8.8",
+    "message": "The DHCP pool hands out DNS server 8.8.8.8, which is a public address. In a closed lab topology with no internet path, every client that leases from this pool will be unable to resolve any name.",
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "R1# show ip dhcp pool VLAN10-POOL",
+    "message": "DHCP configuration is present and the service is not globally disabled.",
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "checked 1 addresses across 1 hosts and 0 interfaces",
+    "message": "All 1 observed IPv4 addresses are uniquely owned.",
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "validated 1 gateway assertions",
+    "message": "Every observed host gateway matches its VLAN gateway and is on-subnet.",
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip interface <if>` to see the binding",
+    "message": "An access list is defined but no interface binding evidence was supplied, so whether it is applied cannot be determined.",
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015"
+  },
+  {
+    "check": "dns_config",
+    "status": "FAIL",
+    "severity": "MEDIUM",
+    "evidence": "DNS Server..............: 192.168.99.5 | Request timed out. (4/4 lost) -- host retired",
+    "message": "The host is configured with DNS server 192.168.99.5, and the supplied evidence shows that address does not answer. Name resolution will fail for this host while hosts using a working resolver are unaffected.",
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016"
+  },
+  {
+    "check": "missing_route",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "evidence": "R1 route table=['10.0.0.0/30', '192.168.10.0/24', '192.168.20.0/24']; expected 203.0.113.0/24 absent",
+    "message": "R1 has no route to 203.0.113.0/24. Traffic for that network is dropped or sent to a default route that cannot deliver it.",
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017"
+  },
+  {
+    "check": "missing_route",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "evidence": "R1 route table=['10.0.0.0/30', '192.168.10.0/24']; expected 203.0.113.0/24 absent",
+    "message": "R1 has no route to 203.0.113.0/24. Traffic for that network is dropped or sent to a default route that cannot deliver it.",
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "validated 1 pool assertions",
+    "message": "The DHCP pool's network, default-router and utilisation are all consistent.",
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019"
+  },
+  {
+    "check": "missing_route",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "evidence": "R2 route table=['10.0.0.0/30', '203.0.113.0/24']; expected 192.168.20.0/24 absent",
+    "message": "R2 has no route to 192.168.20.0/24. Traffic for that network is dropped or sent to a default route that cannot deliver it.",
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "validated 1 pool assertions",
+    "message": "The DHCP pool's network, default-router and utilisation are all consistent.",
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip interface <if>` to see the binding",
+    "message": "An access list is defined but no interface binding evidence was supplied, so whether it is applied cannot be determined.",
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "evidence": "Outgoing access list is not set",
+    "message": "Access list 102 is defined with rules, but the interface reports no access list bound in that direction. The rules are inert - traffic the ACL is meant to control passes unfiltered.",
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip interface <if>` to see the binding",
+    "message": "An access list is defined but no interface binding evidence was supplied, so whether it is applied cannot be determined.",
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024"
+  },
+  {
+    "check": "nat_designation",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "evidence": "R1# show ip nat statistics; R1# show running-config | include ip nat; ip nat inside source list 1 interface Serial0/1/0 overload",
+    "message": "A NAT translation rule is configured, but no interface is marked `ip nat inside and outside`. Without both designations the router never applies the translation, so inside hosts reach nothing beyond the edge.",
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "checked 2 addresses across 0 hosts and 2 interfaces",
+    "message": "All 2 observed IPv4 addresses are uniquely owned.",
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025"
+  },
+  {
+    "check": "interface_down",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "evaluated 2 interfaces",
+    "message": "All in-use interfaces with reported status are up.",
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "validated 1 NAT interface references",
+    "message": "Every NAT overload rule (1) points at an interface that is up and addressed.",
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip interface <if>` to see the binding",
+    "message": "An access list is defined but no interface binding evidence was supplied, so whether it is applied cannot be determined.",
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no `ip nat inside source` statement found",
+    "message": "NAT text present but no translation rule to evaluate.",
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "re-run `show running-config | include ip nat` to settle it",
+    "message": "Whether the NAT interface designations exist cannot be determined: the running-config was filtered too narrowly for `ip nat inside` / `ip nat outside` interface lines to appear. Reporting this as a fault would be a guess, so it is left inconclusive.",
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "evidence": "rule -> interface Serial0/2/0; R1 Serial0/2/0 status=administratively down ip=unassigned",
+    "message": "The NAT overload rule translates to Serial0/2/0, but that interface is 'administratively down' and has no IP address. No usable global address is available, so translations never form and inside hosts get no outside connectivity.",
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "checked 1 addresses across 0 hosts and 2 interfaces",
+    "message": "All 1 observed IPv4 addresses are uniquely owned.",
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028"
+  },
+  {
+    "check": "interface_down",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "evaluated 2 interfaces",
+    "message": "All in-use interfaces with reported status are up. 1 unused, unaddressed interface(s) are shut down; that is their default state, not a fault.",
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "re-run `show running-config | include ip nat` to settle it",
+    "message": "Whether the NAT interface designations exist cannot be determined: the running-config was filtered too narrowly for `ip nat inside` / `ip nat outside` interface lines to appear. Reporting this as a fault would be a guess, so it is left inconclusive.",
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "FAIL",
+    "severity": "HIGH",
+    "evidence": "Inbound  access list is not set",
+    "message": "Access list 150 is defined with rules, but the interface reports no access list bound in that direction. The rules are inert - traffic the ACL is meant to control passes unfiltered.",
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no addressed hosts/interfaces or ARP entries parsed",
+    "message": "No host addressing or ARP evidence available to compare.",
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no host gateway parsed from the supplied output",
+    "message": "No host default-gateway evidence available.",
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032"
+  },
+  {
+    "check": "interface_down",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "no interface state parsed (need `show ip interface brief` or equivalent)",
+    "message": "No interface status evidence available.",
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032"
+  },
+  {
+    "check": "missing_route",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "expected_routes is empty",
+    "message": "No expected-route baseline declared for this snapshot.",
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show vlan brief` plus access/trunk port detail",
+    "message": "No VLAN database or trunk evidence available.",
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show interfaces trunk` from both ends of the link",
+    "message": "No trunk detail in the supplied output.",
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need both a host mask and its VLAN gateway mask",
+    "message": "No host/gateway mask pair available to compare.",
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032"
+  },
+  {
+    "check": "acl_not_applied",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show access-lists` and `show ip interface <if>`",
+    "message": "No access-list evidence in the supplied output.",
+    "snapshot_id": "SNAP-CTRL-000",
+    "related_case_id": "CTRL-000"
+  },
+  {
+    "check": "dhcp_pool_mismatch",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show ip dhcp pool` or the pool stanza from running-config",
+    "message": "No DHCP pool detail in the supplied output.",
+    "snapshot_id": "SNAP-CTRL-000",
+    "related_case_id": "CTRL-000"
+  },
+  {
+    "check": "dhcp_service_disabled",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include dhcp` or equivalent",
+    "message": "No DHCP configuration in the supplied output.",
+    "snapshot_id": "SNAP-CTRL-000",
+    "related_case_id": "CTRL-000"
+  },
+  {
+    "check": "dns_config",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need a pool `dns-server` line or a host DNS setting",
+    "message": "No DNS configuration in the supplied output.",
+    "snapshot_id": "SNAP-CTRL-000",
+    "related_case_id": "CTRL-000"
+  },
+  {
+    "check": "duplicate_ip",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "checked 3 addresses across 1 hosts and 5 interfaces",
+    "message": "All 3 observed IPv4 addresses are uniquely owned.",
+    "snapshot_id": "SNAP-CTRL-000",
+    "related_case_id": "CTRL-000"
+  },
+  {
+    "check": "gateway_mismatch",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "validated 2 gateway assertions",
+    "message": "Every observed host gateway matches its VLAN gateway and is on-subnet.",
+    "snapshot_id": "SNAP-CTRL-000",
+    "related_case_id": "CTRL-000"
+  },
+  {
+    "check": "interface_down",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "evaluated 4 interfaces",
+    "message": "All in-use interfaces with reported status are up.",
+    "snapshot_id": "SNAP-CTRL-000",
+    "related_case_id": "CTRL-000"
+  },
+  {
+    "check": "missing_route",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "verified 3 expected routes",
+    "message": "All 3 expected networks are present in the routing tables.",
+    "snapshot_id": "SNAP-CTRL-000",
+    "related_case_id": "CTRL-000"
+  },
+  {
+    "check": "missing_vlan",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "evaluated 2 VLAN assertions",
+    "message": "Every access-port VLAN exists locally and is carried on the trunks.",
+    "snapshot_id": "SNAP-CTRL-000",
+    "related_case_id": "CTRL-000"
+  },
+  {
+    "check": "nat_designation",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need `show running-config | include ip nat`",
+    "message": "No NAT configuration in the supplied output.",
+    "snapshot_id": "SNAP-CTRL-000",
+    "related_case_id": "CTRL-000"
+  },
+  {
+    "check": "nat_interface_reference",
+    "status": "SKIPPED",
+    "severity": "INFO",
+    "evidence": "need an `ip nat inside source list ... interface X overload` rule",
+    "message": "No NAT overload rule referencing an interface.",
+    "snapshot_id": "SNAP-CTRL-000",
+    "related_case_id": "CTRL-000"
+  },
+  {
+    "check": "trunk_mismatch",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "SW1 GigabitEthernet0/1 native=1",
+    "message": "All 1 observed trunk endpoints agree on the native VLAN.",
+    "snapshot_id": "SNAP-CTRL-000",
+    "related_case_id": "CTRL-000"
+  },
+  {
+    "check": "wrong_mask",
+    "status": "PASS",
+    "severity": "INFO",
+    "evidence": "compared 1 host/gateway pairs",
+    "message": "All 1 host masks match their VLAN gateway mask.",
+    "snapshot_id": "SNAP-CTRL-000",
+    "related_case_id": "CTRL-000"
+  }
+]

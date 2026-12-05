@@ -1,0 +1,10 @@
+! NetSage AI evidence capture -- C030 (Wireless / SSID mismatch with hidden network)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+AP> show running-config
+interface Dot11Radio1
+ ssid CorpWiFi-5G
+  guest-mode
+!--- guest-mode present means broadcast enabled? no -- 'no guest-mode' would hide it ---
+ no guest-mode
+Laptop-B saved profile SSID: "CorpWifi_5G" (underscore, wrong case)

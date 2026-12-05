@@ -1,0 +1,7 @@
+! NetSage AI evidence capture -- C012 (DHCP / DHCP service disabled)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+R1# show ip dhcp pool
+(no pools shown -- service inactive)
+R1# show running-config | include dhcp
+no service dhcp

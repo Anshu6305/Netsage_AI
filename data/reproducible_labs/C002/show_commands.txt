@@ -1,0 +1,12 @@
+# Evidence-collection commands for C002
+# Run these on the devices named in topology.md once the fault is in place.
+
+show interfaces trunk
+show vlan brief
+show interfaces fa0/12 switchport
+
+# Next command NetSage recommends after the diagnosis:
+show interfaces trunk (on SW2's side of the same link)
+
+# Verification command, after the fix:
+show interfaces trunk

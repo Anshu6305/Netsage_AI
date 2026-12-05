@@ -1,0 +1,8 @@
+! Evidence for C017 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+R1# show ip route
+     10.0.0.0/30 is directly connected, Serial0/0/0
+     192.168.10.0/24 is directly connected, GigabitEthernet0/0.10
+     192.168.20.0/24 is directly connected, GigabitEthernet0/0.20
+!--- no route to 203.0.113.0/24 ---

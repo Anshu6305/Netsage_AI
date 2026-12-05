@@ -1,0 +1,16 @@
+! Evidence for C015 — provenance: synthetic_evaluation
+! Authored for this project; not captured from a device.
+!
+DNS-SRV# show hosts
+Host                       Age  Type   Address(es)
+intranet.corp.local        3    IN     192.168.99.2
+fileserver.corp.local      1    IN     192.168.99.15
+PC-H> nslookup intranet.corp.local
+Server:  192.168.99.10
+Address: 192.168.99.10
+Name:    intranet.corp.local
+Address: 192.168.99.2
+PC-H> ping 192.168.99.20
+Reply from 192.168.99.20: bytes=32 time=1ms TTL=128
+PC-H> ping 192.168.99.2
+Request timed out. (4/4 lost)

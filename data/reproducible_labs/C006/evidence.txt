@@ -1,0 +1,8 @@
+! Evidence for C006 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+R1# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0      unassigned      YES unset  up                    up
+GigabitEthernet0/0.10   192.168.10.1    YES manual administratively down down
+GigabitEthernet0/0.20   192.168.20.1    YES manual up                    up

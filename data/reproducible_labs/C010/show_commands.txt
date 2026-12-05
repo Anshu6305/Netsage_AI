@@ -1,0 +1,13 @@
+# Evidence-collection commands for C010
+# Run these on the devices named in topology.md once the fault is in place.
+
+show ip dhcp pool VLAN30-POOL
+show ip dhcp binding
+show ip
+show running-config interface gi0/0.30
+
+# Next command NetSage recommends after the diagnosis:
+show running-config | section ip dhcp pool VLAN30-POOL
+
+# Verification command, after the fix:
+show ip dhcp binding

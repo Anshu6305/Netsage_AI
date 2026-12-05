@@ -1,0 +1,14 @@
+# Evidence-collection commands for C005
+# Run these on the devices named in topology.md once the fault is in place.
+
+show ip
+ping 192.168.10.254
+ping 192.168.10.1
+show ip interface brief
+show running-config interface gi0/0.10
+
+# Next command NetSage recommends after the diagnosis:
+show ip interface brief (on R1, to confirm the real VLAN 10 gateway address)
+
+# Verification command, after the fix:
+PC-C> ping 192.168.10.1  then  PC-C> ping 192.168.20.10

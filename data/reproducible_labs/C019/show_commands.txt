@@ -1,0 +1,11 @@
+# Evidence-collection commands for C019
+# Run these on the devices named in topology.md once the fault is in place.
+
+show ip route static
+ping 10.0.0.6
+
+# Next command NetSage recommends after the diagnosis:
+show ip route 10.0.0.6 (check whether the next hop is even reachable)
+
+# Verification command, after the fix:
+show ip route static  then  ping a host in 172.16.5.0/24

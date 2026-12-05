@@ -1,0 +1,13 @@
+# Evidence-collection commands for C015
+# Run these on the devices named in topology.md once the fault is in place.
+
+show hosts
+nslookup intranet.corp.local
+ping 192.168.99.20
+ping 192.168.99.2
+
+# Next command NetSage recommends after the diagnosis:
+show hosts (on DNS-SRV, to confirm the stored A record)
+
+# Verification command, after the fix:
+PC-H> nslookup intranet.corp.local

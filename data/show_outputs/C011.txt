@@ -1,0 +1,12 @@
+! NetSage AI evidence capture -- C011 (DHCP / Missing ip helper-address for relayed DHCP)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+R1# show running-config interface gi0/0.40
+interface GigabitEthernet0/0.40
+ encapsulation dot1Q 40
+ ip address 192.168.40.1 255.255.255.0
+!--- no ip helper-address configured ---
+R1# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0.40  192.168.40.1    YES manual up                    up
+GigabitEthernet0/0.99  192.168.99.1    YES manual up                    up

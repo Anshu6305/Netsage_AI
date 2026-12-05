@@ -1,0 +1,11 @@
+# Evidence-collection commands for C004
+# Run these on the devices named in topology.md once the fault is in place.
+
+show interfaces gi0/2 trunk
+show interfaces gi0/1 trunk
+
+# Next command NetSage recommends after the diagnosis:
+show interfaces gi0/2 switchport (confirm the configured native VLAN on each end)
+
+# Verification command, after the fix:
+show interfaces trunk

@@ -1,0 +1,35 @@
+! ============================================================================
+! NetSage AI - REAL PACKET TRACER EVIDENCE (BASELINE, BEFORE THE FAULT)
+! Case      : PT-DHCP-001
+! Provenance: verified_packet_tracer
+! Source    : transcribed verbatim from screenshots 03, 04 and 05.
+! State     : BEFORE `no service dhcp` was applied - DHCP working normally.
+! Purpose   : the control capture. The rule checker must report NO DHCP fault
+!             here, which is what proves the broken-state finding is real and
+!             not an artefact of the parser.
+! ============================================================================
+
+Router#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+FastEthernet0/0        192.168.10.1    YES manual up                    up
+FastEthernet0/1        unassigned      YES unset  administratively down down
+Vlan1                  unassigned      YES unset  administratively down down
+Router#show ip dhcp pool
+
+Pool TESTPOOL :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0
+ Total addresses                : 254
+ Leased addresses               : 0
+ Excluded addresses             : 0
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 192.168.10.1         192.168.10.1     - 192.168.10.254    0     / 0     / 254
+PC0> (Desktop > IP Configuration panel, DHCP selected)
+  Status: DHCP request successful.
+  IPv4 Address: 192.168.10.2
+  Subnet Mask: 255.255.255.0
+  Default Gateway: 192.168.10.1
+  DNS Server: 0.0.0.0

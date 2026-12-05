@@ -1,0 +1,10 @@
+! Evidence for C030 — provenance: synthetic_evaluation
+! Authored for this project; not captured from a device.
+!
+AP> show running-config
+interface Dot11Radio1
+ ssid CorpWiFi-5G
+  guest-mode
+!--- guest-mode present means broadcast enabled? no -- 'no guest-mode' would hide it ---
+ no guest-mode
+Laptop-B saved profile SSID: "CorpWifi_5G" (underscore, wrong case)

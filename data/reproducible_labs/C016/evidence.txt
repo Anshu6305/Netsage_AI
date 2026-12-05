@@ -1,0 +1,7 @@
+! Evidence for C016 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+PC-I> show ip
+DNS Server..............: 192.168.99.5
+PC-I> ping 192.168.99.5
+Request timed out. (4/4 lost) -- host retired

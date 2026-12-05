@@ -1,0 +1,11 @@
+# Evidence-collection commands for C008
+# Run these on the devices named in topology.md once the fault is in place.
+
+show ip
+show running-config interface gi0/0.40
+
+# Next command NetSage recommends after the diagnosis:
+show running-config interface gi0/0.40 (confirm which side holds the wrong mask)
+
+# Verification command, after the fix:
+PC-E> show ip  then  PC-E> ping 192.168.40.1

@@ -1,0 +1,10 @@
+! NetSage AI evidence capture -- C031 (Wireless / SSID mapped to wrong VLAN)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+AP> show running-config
+interface Dot11Radio0
+ ssid CorpWiFi
+  vlan 50
+interface Dot11Radio1
+ ssid GuestWiFi
+  vlan 50

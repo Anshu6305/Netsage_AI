@@ -1,0 +1,7 @@
+! NetSage AI evidence capture -- C016 (DNS / Stale static DNS on client)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+PC-I> show ip
+DNS Server..............: 192.168.99.5
+PC-I> ping 192.168.99.5
+Request timed out. (4/4 lost) -- host retired

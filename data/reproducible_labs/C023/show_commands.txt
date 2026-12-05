@@ -1,0 +1,10 @@
+# Evidence-collection commands for C023
+# Run these on the devices named in topology.md once the fault is in place.
+
+show access-lists 103
+
+# Next command NetSage recommends after the diagnosis:
+show access-lists 103 (read the entries in sequence order)
+
+# Verification command, after the fix:
+show access-lists 103

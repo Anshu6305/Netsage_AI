@@ -1,0 +1,30 @@
+! Evidence for PT-DHCP-001 — provenance: verified_packet_tracer
+! Captured from a real Packet Tracer session.
+!
+Router#show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+FastEthernet0/0        192.168.10.1    YES manual up                    up
+FastEthernet0/1        unassigned      YES unset  administratively down down
+Vlan1                  unassigned      YES unset  administratively down down
+Router#show running-config | include dhcp
+no service dhcp
+ip dhcp pool TESTPOOL
+Router#show ip dhcp pool
+
+Pool TESTPOOL :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0
+ Total addresses                : 254
+ Leased addresses               : 1
+ Excluded addresses             : 0
+ Pending event                  : none
+
+ 1 subnet is currently in the pool
+ Current index        IP address range                    Leased/Excluded/Total
+ 192.168.10.1         192.168.10.1     - 192.168.10.254    1     / 0     / 254
+PC0> (Desktop > IP Configuration panel, DHCP selected)
+  Status: DHCP request failed.
+  IPv4 Address: (none assigned)
+  Subnet Mask: (none assigned)
+  Default Gateway: 0.0.0.0
+  DNS Server: 0.0.0.0

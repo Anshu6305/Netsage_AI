@@ -1,0 +1,10 @@
+# Evidence-collection commands for C027
+# Run these on the devices named in topology.md once the fault is in place.
+
+show running-config | include ip nat inside source static
+
+# Next command NetSage recommends after the diagnosis:
+show ip nat translations | include 80
+
+# Verification command, after the fix:
+show ip nat translations

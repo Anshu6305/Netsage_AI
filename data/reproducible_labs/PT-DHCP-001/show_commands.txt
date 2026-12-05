@@ -1,0 +1,13 @@
+# Evidence-collection commands for PT-DHCP-001
+# Run these on the devices named in topology.md once the fault is in place.
+
+show ip interface brief
+show running-config | include dhcp
+show ip dhcp pool
+(Desktop > IP Configuration panel, DHCP selected)
+
+# Next command NetSage recommends after the diagnosis:
+show ip dhcp server statistics
+
+# Verification command, after the fix:
+show running-config | include service dhcp

@@ -1,0 +1,8 @@
+! Evidence for C024 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+R1# show running-config | include interface|ip access-group
+interface GigabitEthernet0/0.10
+ ip access-group 104 in
+interface GigabitEthernet0/0.50
+!--- no access-group applied ---

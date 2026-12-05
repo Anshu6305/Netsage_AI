@@ -1,0 +1,10 @@
+# Evidence-collection commands for C021
+# Run these on the devices named in topology.md once the fault is in place.
+
+show access-lists 101
+
+# Next command NetSage recommends after the diagnosis:
+show ip interface gi0/0.10 (confirm where ACL 101 is applied)
+
+# Verification command, after the fix:
+show access-lists 101

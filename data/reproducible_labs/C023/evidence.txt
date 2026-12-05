@@ -1,0 +1,8 @@
+! Evidence for C023 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+R1# show access-lists 103
+Extended IP access list 103
+    10 deny ip any any (2841 matches)
+    20 deny tcp any any eq 23 (0 matches)
+    30 permit ip any any (0 matches)

@@ -1,0 +1,10 @@
+! Evidence for C009 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+R1# show ip dhcp pool VLAN20-POOL
+Pool VLAN20-POOL :
+ Network            : 192.168.20.0     mask 255.255.255.224
+ Leased addresses   : 30
+ Pending event      : none
+R1# show ip dhcp conflict
+No conflicts found.

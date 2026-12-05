@@ -1,0 +1,10 @@
+! Evidence for C031 — provenance: synthetic_evaluation
+! Authored for this project; not captured from a device.
+!
+AP> show running-config
+interface Dot11Radio0
+ ssid CorpWiFi
+  vlan 50
+interface Dot11Radio1
+ ssid GuestWiFi
+  vlan 50

@@ -1,0 +1,10 @@
+! NetSage AI evidence capture -- C009 (DHCP / DHCP pool exhausted)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+R1# show ip dhcp pool VLAN20-POOL
+Pool VLAN20-POOL :
+ Network            : 192.168.20.0     mask 255.255.255.224
+ Leased addresses   : 30
+ Pending event      : none
+R1# show ip dhcp conflict
+No conflicts found.

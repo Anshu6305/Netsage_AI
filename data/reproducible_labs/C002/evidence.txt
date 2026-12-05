@@ -1,0 +1,23 @@
+! Evidence for C002 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+SW1# show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Gi0/1       on           802.1q         trunking      1
+Port        Vlans allowed on trunk
+Gi0/1       1,10,20
+Port        Vlans allowed and active in management domain
+Gi0/1       1,10,20
+SW1# show vlan brief
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Fa0/1, Fa0/2
+10   SALES                            active    Fa0/6, Fa0/7
+20   MARKETING                        active    Fa0/9, Fa0/10
+30   ENGINEERING                      active    Fa0/12
+SW1# show interfaces fa0/12 switchport
+Name: Fa0/12
+Switchport: Enabled
+Administrative Mode: static access
+Operational Mode: static access
+Access Mode VLAN: 30 (ENGINEERING)

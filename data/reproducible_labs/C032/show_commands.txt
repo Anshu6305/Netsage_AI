@@ -1,0 +1,11 @@
+# Evidence-collection commands for C032
+# Run these on the devices named in topology.md once the fault is in place.
+
+show ip interface gi0/0.50
+show access-lists 150
+
+# Next command NetSage recommends after the diagnosis:
+show access-lists 150
+
+# Verification command, after the fix:
+show ip interface gi0/0.50

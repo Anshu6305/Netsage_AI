@@ -1,0 +1,9 @@
+! Evidence for C032 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+R1# show ip interface gi0/0.50
+  Inbound  access list is not set
+R1# show access-lists 150
+Extended IP access list 150
+    10 deny ip 192.168.50.0 0.0.0.255 192.168.99.0 0.0.0.255
+    20 permit ip any any

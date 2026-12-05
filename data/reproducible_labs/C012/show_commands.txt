@@ -1,0 +1,11 @@
+# Evidence-collection commands for C012
+# Run these on the devices named in topology.md once the fault is in place.
+
+show ip dhcp pool
+show running-config | include dhcp
+
+# Next command NetSage recommends after the diagnosis:
+show ip dhcp pool
+
+# Verification command, after the fix:
+show ip dhcp binding

@@ -1,0 +1,21 @@
+! ============================================================================
+! NetSage AI - REAL PACKET TRACER EVIDENCE (SUPPORTING)
+! Case      : PT-DHCP-001
+! Source    : transcribed from screenshot 02 (Switch0 physical port table).
+! Purpose   : confirms the PC-to-switch-to-router path is physically up, which
+!             rules out a Layer 1/2 cause for the DHCP failure.
+! ============================================================================
+
+Switch0 port status (Packet Tracer device panel)
+Device Name : Switch0
+Model       : 2960 IOS15
+Hostname    : Switch
+
+Port                 Link   VLAN   IP Address    MAC Address
+FastEthernet0/1      Up     1      --            0004.9AA5.E401
+FastEthernet0/2      Down   1      --            0004.9AA5.E402
+FastEthernet0/3      Down   1      --            0004.9AA5.E403
+(FastEthernet0/4 through FastEthernet0/24 all Down, VLAN 1)
+GigabitEthernet0/1   Down   1      --            0004.9AA5.E419
+GigabitEthernet0/2   Down   1      --            0004.9AA5.E41A
+Vlan1                Down   1      <not set>     00D0.D37E.EAE6

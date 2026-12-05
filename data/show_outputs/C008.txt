@@ -1,0 +1,11 @@
+! NetSage AI evidence capture -- C008 (Gateway / Gateway on wrong subnet (mask mismatch))
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+PC-E> show ip
+IP Address......................: 192.168.40.20
+Subnet Mask......................: 255.255.255.192
+Default Gateway..................: 192.168.40.1
+R1# show running-config interface gi0/0.40
+interface GigabitEthernet0/0.40
+ encapsulation dot1Q 40
+ ip address 192.168.40.1 255.255.255.0

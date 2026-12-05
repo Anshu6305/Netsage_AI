@@ -1,0 +1,10 @@
+# Evidence-collection commands for C024
+# Run these on the devices named in topology.md once the fault is in place.
+
+show running-config | include interface|ip access-group
+
+# Next command NetSage recommends after the diagnosis:
+show ip interface brief | include Gigabit
+
+# Verification command, after the fix:
+show ip interface <intended-interface>

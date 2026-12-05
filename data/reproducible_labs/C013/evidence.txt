@@ -1,0 +1,15 @@
+! Evidence for C013 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+R1# show ip dhcp pool VLAN10-POOL
+Pool VLAN10-POOL :
+ dns-server         : 8.8.8.8
+PC-G> nslookup fileserver.corp.local
+DNS request timed out.
+PC-G> show ip
+IP Address......................: 192.168.10.42
+Subnet Mask.....................: 255.255.255.0
+Default Gateway.................: 192.168.10.1
+DNS Server......................: 8.8.8.8
+PC-G> ping 192.168.99.10
+Reply from 192.168.99.10: bytes=32 time=2ms TTL=254

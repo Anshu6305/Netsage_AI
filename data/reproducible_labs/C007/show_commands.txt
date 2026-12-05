@@ -1,0 +1,11 @@
+# Evidence-collection commands for C007
+# Run these on the devices named in topology.md once the fault is in place.
+
+show arp
+arp -a
+
+# Next command NetSage recommends after the diagnosis:
+show mac address-table address 001a.2b3c.4d5e (locate the offending port)
+
+# Verification command, after the fix:
+show arp | include 192.168.30.1

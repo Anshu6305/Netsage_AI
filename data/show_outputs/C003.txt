@@ -1,0 +1,16 @@
+! NetSage AI evidence capture -- C003 (VLAN / Access port assigned wrong VLAN)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+SW1# show interfaces fa0/8 switchport
+Name: Fa0/8
+Switchport: Enabled
+Administrative Mode: static access
+Operational Mode: static access
+Access Mode VLAN: 10 (VLAN0010)
+SW1# show vlan brief
+10   VLAN0010                         active    Fa0/6, Fa0/7, Fa0/8
+20   MARKETING                        active    Fa0/9, Fa0/10
+PC-B> ipconfig /all
+IP Address......................: 192.168.10.34
+Subnet Mask.....................: 255.255.255.0
+Default Gateway.................: 192.168.10.1

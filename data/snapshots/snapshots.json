@@ -1,0 +1,894 @@
+[
+  {
+    "snapshot_id": "SNAP-PT-DHCP-001",
+    "related_case_id": "PT-DHCP-001",
+    "description": "DHCP service globally disabled",
+    "hosts": [],
+    "interfaces": [
+      {
+        "device": "Router",
+        "name": "FastEthernet0/0",
+        "ip": "192.168.10.1",
+        "status": "up",
+        "protocol": "up",
+        "role": "routed"
+      },
+      {
+        "device": "Router",
+        "name": "FastEthernet0/1",
+        "status": "administratively down",
+        "protocol": "down"
+      },
+      {
+        "device": "Router",
+        "name": "Vlan1",
+        "status": "administratively down",
+        "protocol": "down"
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "Router: show ip interface brief",
+      "Router: show running-config | include dhcp",
+      "Router: show ip dhcp pool"
+    ],
+    "raw_text": "Router#show ip interface brief\nInterface              IP-Address      OK? Method Status                Protocol\nFastEthernet0/0        192.168.10.1    YES manual up                    up\nFastEthernet0/1        unassigned      YES unset  administratively down down\nVlan1                  unassigned      YES unset  administratively down down\nRouter#show running-config | include dhcp\nno service dhcp\nip dhcp pool TESTPOOL\nRouter#show ip dhcp pool\n\nPool TESTPOOL :\n Utilization mark (high/low)    : 100 / 0\n Subnet size (first/next)       : 0 / 0\n Total addresses                : 254\n Leased addresses               : 1\n Excluded addresses             : 0\n Pending event                  : none\n\n 1 subnet is currently in the pool\n Current index        IP address range                    Leased/Excluded/Total\n 192.168.10.1         192.168.10.1     - 192.168.10.254    1     / 0     / 254\nPC0> (Desktop > IP Configuration panel, DHCP selected)\n  Status: DHCP request failed.\n  IPv4 Address: (none assigned)\n  Subnet Mask: (none assigned)\n  Default Gateway: 0.0.0.0\n  DNS Server: 0.0.0.0"
+  },
+  {
+    "snapshot_id": "SNAP-C001",
+    "related_case_id": "C001",
+    "description": "VLAN not created on switch",
+    "hosts": [
+      {
+        "name": "PC-A",
+        "device": "PC-A",
+        "ip": "192.168.20.10",
+        "mask": "255.255.255.0",
+        "gateway": "192.168.20.1"
+      }
+    ],
+    "interfaces": [
+      {
+        "device": "SW1",
+        "name": "FastEthernet0/5",
+        "status": "down",
+        "role": "access",
+        "vlan": 20
+      }
+    ],
+    "vlan_db": {
+      "SW1": [
+        1,
+        10
+      ]
+    },
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "SW1: show vlan brief",
+      "SW1: show interfaces fa0/5 switchport",
+      "PC-A: show ip"
+    ],
+    "raw_text": "SW1# show vlan brief\nVLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    Fa0/1, Fa0/2, Fa0/3, Fa0/4\n10   SALES                            active    Fa0/6, Fa0/7\nSW1# show interfaces fa0/5 switchport\nName: Fa0/5\nSwitchport: Enabled\nAdministrative Mode: static access\nOperational Mode: down\nAccess Mode VLAN: 20 (Inactive)\nPC-A> show ip\nIP Address......................: 192.168.20.10\nSubnet Mask.....................: 255.255.255.0\nDefault Gateway.................: 192.168.20.1"
+  },
+  {
+    "snapshot_id": "SNAP-C002",
+    "related_case_id": "C002",
+    "description": "VLAN not allowed on trunk",
+    "hosts": [],
+    "interfaces": [
+      {
+        "device": "SW1",
+        "name": "GigabitEthernet0/1",
+        "status": "trunking",
+        "role": "trunk",
+        "allowed_vlans": [
+          1,
+          10,
+          20
+        ],
+        "native_vlan": 1
+      },
+      {
+        "device": "SW1",
+        "name": "FastEthernet0/12",
+        "role": "access",
+        "vlan": 30
+      }
+    ],
+    "vlan_db": {
+      "SW1": [
+        1,
+        10,
+        20,
+        30
+      ]
+    },
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "SW1: show interfaces trunk",
+      "SW1: show vlan brief",
+      "SW1: show interfaces fa0/12 switchport"
+    ],
+    "raw_text": "SW1# show interfaces trunk\nPort        Mode         Encapsulation  Status        Native vlan\nGi0/1       on           802.1q         trunking      1\nPort        Vlans allowed on trunk\nGi0/1       1,10,20\nPort        Vlans allowed and active in management domain\nGi0/1       1,10,20\nSW1# show vlan brief\nVLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    Fa0/1, Fa0/2\n10   SALES                            active    Fa0/6, Fa0/7\n20   MARKETING                        active    Fa0/9, Fa0/10\n30   ENGINEERING                      active    Fa0/12\nSW1# show interfaces fa0/12 switchport\nName: Fa0/12\nSwitchport: Enabled\nAdministrative Mode: static access\nOperational Mode: static access\nAccess Mode VLAN: 30 (ENGINEERING)"
+  },
+  {
+    "snapshot_id": "SNAP-C003",
+    "related_case_id": "C003",
+    "description": "Access port assigned wrong VLAN",
+    "hosts": [
+      {
+        "name": "PC-B",
+        "device": "PC-B",
+        "ip": "192.168.10.34",
+        "mask": "255.255.255.0",
+        "gateway": "192.168.10.1"
+      }
+    ],
+    "interfaces": [
+      {
+        "device": "SW1",
+        "name": "FastEthernet0/8",
+        "role": "access",
+        "vlan": 10
+      }
+    ],
+    "vlan_db": {
+      "SW1": [
+        10,
+        20
+      ]
+    },
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "SW1: show interfaces fa0/8 switchport",
+      "SW1: show vlan brief",
+      "PC-B: ipconfig /all"
+    ],
+    "raw_text": "SW1# show interfaces fa0/8 switchport\nName: Fa0/8\nSwitchport: Enabled\nAdministrative Mode: static access\nOperational Mode: static access\nAccess Mode VLAN: 10 (VLAN0010)\nSW1# show vlan brief\n10   VLAN0010                         active    Fa0/6, Fa0/7, Fa0/8\n20   MARKETING                        active    Fa0/9, Fa0/10\nPC-B> ipconfig /all\nIP Address......................: 192.168.10.34\nSubnet Mask.....................: 255.255.255.0\nDefault Gateway.................: 192.168.10.1"
+  },
+  {
+    "snapshot_id": "SNAP-C004",
+    "related_case_id": "C004",
+    "description": "Native VLAN mismatch on trunk",
+    "hosts": [],
+    "interfaces": [
+      {
+        "device": "SW1",
+        "name": "GigabitEthernet0/2",
+        "status": "trunking",
+        "role": "trunk",
+        "native_vlan": 1
+      },
+      {
+        "device": "SW3",
+        "name": "GigabitEthernet0/1",
+        "status": "trunking",
+        "role": "trunk",
+        "native_vlan": 99
+      },
+      {
+        "device": "SW3",
+        "name": "%CDP-4-NATIVE_VLAN_MISMATCH:",
+        "status": "mismatch",
+        "role": "trunk"
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "SW1: show interfaces gi0/2 trunk",
+      "SW3: show interfaces gi0/1 trunk"
+    ],
+    "raw_text": "SW1# show interfaces gi0/2 trunk\nPort        Mode         Encapsulation  Status        Native vlan\nGi0/2       on           802.1q         trunking      1\nSW3# show interfaces gi0/1 trunk\nPort        Mode         Encapsulation  Status        Native vlan\nGi0/1       on           802.1q         trunking      99\n%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on GigabitEthernet0/1 (99), with SW1 GigabitEthernet0/2 (1)."
+  },
+  {
+    "snapshot_id": "SNAP-C005",
+    "related_case_id": "C005",
+    "description": "Wrong default gateway on host",
+    "hosts": [
+      {
+        "name": "PC-C",
+        "device": "PC-C",
+        "ip": "192.168.10.15",
+        "mask": "255.255.255.0",
+        "gateway": "192.168.10.254",
+        "vlan": 10
+      }
+    ],
+    "interfaces": [
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0",
+        "status": "up",
+        "protocol": "up"
+      },
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0.10",
+        "ip": "192.168.10.1",
+        "mask": "255.255.255.0",
+        "status": "up",
+        "protocol": "up",
+        "role": "gateway",
+        "vlan": 10
+      },
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0.20",
+        "ip": "192.168.20.1",
+        "status": "up",
+        "protocol": "up",
+        "role": "gateway",
+        "vlan": 20
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "PC-C: show ip",
+      "PC-C: ping 192.168.10.254",
+      "PC-C: ping 192.168.10.1",
+      "R1: show ip interface brief",
+      "R1: show running-config interface gi0/0.10"
+    ],
+    "raw_text": "PC-C> show ip\nIP Address......................: 192.168.10.15\nSubnet Mask......................: 255.255.255.0\nDefault Gateway..................: 192.168.10.254\nPC-C> ping 192.168.10.254\nRequest timed out. (4/4 lost)\nPC-C> ping 192.168.10.1\nReply from 192.168.10.1: bytes=32 time=1ms TTL=255\nR1# show ip interface brief\nInterface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0     unassigned      YES unset  up                    up\nGigabitEthernet0/0.10  192.168.10.1    YES manual up                    up\nGigabitEthernet0/0.20  192.168.20.1    YES manual up                    up\nR1# show running-config interface gi0/0.10\ninterface GigabitEthernet0/0.10\n encapsulation dot1Q 10\n ip address 192.168.10.1 255.255.255.0"
+  },
+  {
+    "snapshot_id": "SNAP-C006",
+    "related_case_id": "C006",
+    "description": "Gateway subinterface down",
+    "hosts": [],
+    "interfaces": [
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0",
+        "status": "up",
+        "protocol": "up"
+      },
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0.10",
+        "ip": "192.168.10.1",
+        "status": "administratively down",
+        "protocol": "down",
+        "role": "gateway",
+        "vlan": 10
+      },
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0.20",
+        "ip": "192.168.20.1",
+        "status": "up",
+        "protocol": "up",
+        "role": "gateway",
+        "vlan": 20
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show ip interface brief"
+    ],
+    "raw_text": "R1# show ip interface brief\nInterface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0      unassigned      YES unset  up                    up\nGigabitEthernet0/0.10   192.168.10.1    YES manual administratively down down\nGigabitEthernet0/0.20   192.168.20.1    YES manual up                    up"
+  },
+  {
+    "snapshot_id": "SNAP-C007",
+    "related_case_id": "C007",
+    "description": "Duplicate gateway IP",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [
+      {
+        "ip": "192.168.30.1",
+        "mac": "00e0f7b20a01",
+        "device": "R1",
+        "raw": "Internet  192.168.30.1     -         00E0.F7B2.0A01    ARPA   GigabitEthernet0/0.30"
+      },
+      {
+        "ip": "192.168.30.1",
+        "mac": "00e0f7b20a01",
+        "device": "PC-D",
+        "raw": "192.168.30.1     00-e0-f7-b2-0a-01"
+      },
+      {
+        "ip": "192.168.30.1",
+        "mac": "001a2b3c4d5e",
+        "device": "PC-D",
+        "raw": "192.168.30.1     00-1a-2b-3c-4d-5e   <-- duplicate reply logged intermittently"
+      }
+    ],
+    "parsed_commands": [
+      "R1: show arp",
+      "PC-D: arp -a"
+    ],
+    "raw_text": "R1# show arp\nProtocol  Address          Age(min)  Hardware Addr     Type   Interface\nInternet  192.168.30.1     -         00E0.F7B2.0A01    ARPA   GigabitEthernet0/0.30\nPC-D> arp -a\n192.168.30.1     00-e0-f7-b2-0a-01\n192.168.30.1     00-1a-2b-3c-4d-5e   <-- duplicate reply logged intermittently"
+  },
+  {
+    "snapshot_id": "SNAP-C008",
+    "related_case_id": "C008",
+    "description": "Gateway on wrong subnet (mask mismatch)",
+    "hosts": [
+      {
+        "name": "PC-E",
+        "device": "PC-E",
+        "ip": "192.168.40.20",
+        "mask": "255.255.255.192",
+        "gateway": "192.168.40.1",
+        "vlan": 40
+      }
+    ],
+    "interfaces": [
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0.40",
+        "ip": "192.168.40.1",
+        "mask": "255.255.255.0",
+        "role": "gateway",
+        "vlan": 40
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "PC-E: show ip",
+      "R1: show running-config interface gi0/0.40"
+    ],
+    "raw_text": "PC-E> show ip\nIP Address......................: 192.168.40.20\nSubnet Mask......................: 255.255.255.192\nDefault Gateway..................: 192.168.40.1\nR1# show running-config interface gi0/0.40\ninterface GigabitEthernet0/0.40\n encapsulation dot1Q 40\n ip address 192.168.40.1 255.255.255.0"
+  },
+  {
+    "snapshot_id": "SNAP-C009",
+    "related_case_id": "C009",
+    "description": "DHCP pool exhausted",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show ip dhcp pool VLAN20-POOL"
+    ],
+    "raw_text": "R1# show ip dhcp pool VLAN20-POOL\nPool VLAN20-POOL :\n Network            : 192.168.20.0     mask 255.255.255.224\n Leased addresses   : 30\n Pending event      : none\nR1# show ip dhcp conflict\nNo conflicts found."
+  },
+  {
+    "snapshot_id": "SNAP-C010",
+    "related_case_id": "C010",
+    "description": "DHCP pool network mismatch",
+    "hosts": [
+      {
+        "name": "PC-F",
+        "device": "PC-F",
+        "ip": "192.168.13.10",
+        "mask": "255.255.255.0",
+        "gateway": "192.168.30.1"
+      }
+    ],
+    "interfaces": [
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0.30",
+        "ip": "192.168.30.1",
+        "mask": "255.255.255.0",
+        "role": "gateway",
+        "vlan": 30
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show ip dhcp pool VLAN30-POOL",
+      "R1: show ip dhcp binding",
+      "PC-F: show ip",
+      "R1: show running-config interface gi0/0.30"
+    ],
+    "raw_text": "R1# show ip dhcp pool VLAN30-POOL\nPool VLAN30-POOL :\n Network            : 192.168.13.0     mask 255.255.255.0\n Default router     : 192.168.13.1\nR1# show ip dhcp binding\nIP address       Client-ID/Hardware address   Lease expiration   Type\n192.168.13.10     0100.5079.6668.aa            -                  Automatic\nPC-F> show ip\nIP Address......................: 192.168.13.10\nSubnet Mask.....................: 255.255.255.0\nDefault Gateway.................: 192.168.30.1\nR1# show running-config interface gi0/0.30\ninterface GigabitEthernet0/0.30\n encapsulation dot1Q 30\n ip address 192.168.30.1 255.255.255.0"
+  },
+  {
+    "snapshot_id": "SNAP-C011",
+    "related_case_id": "C011",
+    "description": "Missing ip helper-address for relayed DHCP",
+    "hosts": [],
+    "interfaces": [
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0.40",
+        "ip": "192.168.40.1",
+        "mask": "255.255.255.0",
+        "status": "up",
+        "protocol": "up",
+        "role": "gateway",
+        "vlan": 40
+      },
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0.99",
+        "ip": "192.168.99.1",
+        "status": "up",
+        "protocol": "up",
+        "role": "gateway",
+        "vlan": 99
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show running-config interface gi0/0.40",
+      "R1: show ip interface brief"
+    ],
+    "raw_text": "R1# show running-config interface gi0/0.40\ninterface GigabitEthernet0/0.40\n encapsulation dot1Q 40\n ip address 192.168.40.1 255.255.255.0\n!--- no ip helper-address configured ---\nR1# show ip interface brief\nInterface              IP-Address      OK? Method Status                Protocol\nGigabitEthernet0/0.40  192.168.40.1    YES manual up                    up\nGigabitEthernet0/0.99  192.168.99.1    YES manual up                    up"
+  },
+  {
+    "snapshot_id": "SNAP-C012",
+    "related_case_id": "C012",
+    "description": "DHCP service disabled",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show ip dhcp pool",
+      "R1: show running-config | include dhcp"
+    ],
+    "raw_text": "R1# show ip dhcp pool\n(no pools shown -- service inactive)\nR1# show running-config | include dhcp\nno service dhcp"
+  },
+  {
+    "snapshot_id": "SNAP-C013",
+    "related_case_id": "C013",
+    "description": "Wrong DNS server pushed via DHCP",
+    "hosts": [
+      {
+        "name": "PC-G",
+        "device": "PC-G",
+        "ip": "192.168.10.42",
+        "mask": "255.255.255.0",
+        "gateway": "192.168.10.1",
+        "dns": "8.8.8.8"
+      }
+    ],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show ip dhcp pool VLAN10-POOL",
+      "PC-G: nslookup fileserver.corp.local",
+      "PC-G: show ip",
+      "PC-G: ping 192.168.99.10"
+    ],
+    "raw_text": "R1# show ip dhcp pool VLAN10-POOL\nPool VLAN10-POOL :\n dns-server         : 8.8.8.8\nPC-G> nslookup fileserver.corp.local\nDNS request timed out.\nPC-G> show ip\nIP Address......................: 192.168.10.42\nSubnet Mask.....................: 255.255.255.0\nDefault Gateway.................: 192.168.10.1\nDNS Server......................: 8.8.8.8\nPC-G> ping 192.168.99.10\nReply from 192.168.99.10: bytes=32 time=2ms TTL=254"
+  },
+  {
+    "snapshot_id": "SNAP-C014",
+    "related_case_id": "C014",
+    "description": "ACL blocking DNS (port 53)",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show access-lists 120"
+    ],
+    "raw_text": "R1# show access-lists 120\nExtended IP access list 120\n    10 permit tcp any any eq 80\n    20 permit tcp any any eq 443\n    30 permit icmp any any\n    40 deny ip any any (312 matches)"
+  },
+  {
+    "snapshot_id": "SNAP-C015",
+    "related_case_id": "C015",
+    "description": "Wrong A record / typo in DNS zone",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "DNS-SRV: show hosts",
+      "PC-H: nslookup intranet.corp.local",
+      "PC-H: ping 192.168.99.20",
+      "PC-H: ping 192.168.99.2"
+    ],
+    "raw_text": "DNS-SRV# show hosts\nHost                       Age  Type   Address(es)\nintranet.corp.local        3    IN     192.168.99.2\nfileserver.corp.local      1    IN     192.168.99.15\nPC-H> nslookup intranet.corp.local\nServer:  192.168.99.10\nAddress: 192.168.99.10\nName:    intranet.corp.local\nAddress: 192.168.99.2\nPC-H> ping 192.168.99.20\nReply from 192.168.99.20: bytes=32 time=1ms TTL=128\nPC-H> ping 192.168.99.2\nRequest timed out. (4/4 lost)"
+  },
+  {
+    "snapshot_id": "SNAP-C016",
+    "related_case_id": "C016",
+    "description": "Stale static DNS on client",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "PC-I: show ip",
+      "PC-I: ping 192.168.99.5"
+    ],
+    "raw_text": "PC-I> show ip\nDNS Server..............: 192.168.99.5\nPC-I> ping 192.168.99.5\nRequest timed out. (4/4 lost) -- host retired"
+  },
+  {
+    "snapshot_id": "SNAP-C017",
+    "related_case_id": "C017",
+    "description": "Missing static route",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {
+      "R1": [
+        "10.0.0.0/30",
+        "192.168.10.0/24",
+        "192.168.20.0/24"
+      ]
+    },
+    "expected_routes": {
+      "R1": [
+        "203.0.113.0/24",
+        "10.0.0.0/30",
+        "192.168.10.0/24"
+      ]
+    },
+    "arp": [],
+    "parsed_commands": [
+      "R1: show ip route"
+    ],
+    "raw_text": "R1# show ip route\n     10.0.0.0/30 is directly connected, Serial0/0/0\n     192.168.10.0/24 is directly connected, GigabitEthernet0/0.10\n     192.168.20.0/24 is directly connected, GigabitEthernet0/0.20\n!--- no route to 203.0.113.0/24 ---"
+  },
+  {
+    "snapshot_id": "SNAP-C018",
+    "related_case_id": "C018",
+    "description": "OSPF neighbor down - network statement mismatch",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {
+      "R1": [
+        "10.0.0.0/30",
+        "192.168.10.0/24"
+      ]
+    },
+    "expected_routes": {
+      "R1": [
+        "203.0.113.0/24",
+        "10.0.0.0/30"
+      ]
+    },
+    "arp": [],
+    "parsed_commands": [
+      "R1: show running-config | section router ospf",
+      "R2: show running-config | section router ospf",
+      "R1: show ip route"
+    ],
+    "raw_text": "R1# show ip ospf neighbor\n(empty -- no neighbors)\nR1# show running-config | section router ospf\nrouter ospf 1\n network 10.0.0.0 0.0.0.3 area 0\n network 192.168.10.0 0.0.0.255 area 0\nR2# show running-config | section router ospf\nrouter ospf 1\n network 10.0.0.0 0.0.0.3 area 1\nR1# show ip route\n     10.0.0.0/30 is directly connected, Serial0/0/0\n     192.168.10.0/24 is directly connected, GigabitEthernet0/0.10\nR1# show ip ospf neighbor\n(no output -- no neighbours in FULL state)"
+  },
+  {
+    "snapshot_id": "SNAP-C019",
+    "related_case_id": "C019",
+    "description": "Wrong next-hop on static route",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {
+      "R1": [
+        "172.16.5.0/24"
+      ]
+    },
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show ip route static",
+      "R1: ping 10.0.0.6"
+    ],
+    "raw_text": "R1# show ip route static\nS    172.16.5.0/24 [1/0] via 10.0.0.6\nR1# ping 10.0.0.6\nRequest timed out. (4/4 lost) -- not a valid neighbor address"
+  },
+  {
+    "snapshot_id": "SNAP-C020",
+    "related_case_id": "C020",
+    "description": "Passive-interface suppressing updates",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {
+      "R2": [
+        "10.0.0.0/30",
+        "203.0.113.0/24"
+      ]
+    },
+    "expected_routes": {
+      "R2": [
+        "192.168.20.0/24",
+        "10.0.0.0/30"
+      ]
+    },
+    "arp": [],
+    "parsed_commands": [
+      "R1: show running-config | section router ospf",
+      "R2: show ip route"
+    ],
+    "raw_text": "R1# show running-config | section router ospf\nrouter ospf 1\n passive-interface Serial0/0/0\n network 10.0.0.0 0.0.0.3 area 0\n network 192.168.20.0 0.0.0.255 area 0\nR2# show ip route\n     10.0.0.0/30 is directly connected, Serial0/0/0\n     203.0.113.0/24 is directly connected, GigabitEthernet0/0\nR2# show ip ospf neighbor\n(no output -- adjacency never reaches FULL)"
+  },
+  {
+    "snapshot_id": "SNAP-C021",
+    "related_case_id": "C021",
+    "description": "Missing permit entry (implicit deny)",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show access-lists 101"
+    ],
+    "raw_text": "R1# show access-lists 101\nExtended IP access list 101\n    10 permit tcp any host 192.168.99.15 eq 80\n    20 permit icmp any any\n    30 deny ip any any (58 matches)"
+  },
+  {
+    "snapshot_id": "SNAP-C022",
+    "related_case_id": "C022",
+    "description": "ACL applied in wrong direction",
+    "hosts": [],
+    "interfaces": [
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0.30",
+        "acl_in": "102"
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show ip interface gi0/0.30",
+      "R1: show access-lists 102"
+    ],
+    "raw_text": "R1# show ip interface gi0/0.30\n  Inbound  access list is 102\n  Outgoing access list is not set\nR1# show access-lists 102\nExtended IP access list 102\n    10 permit tcp any any established (0 matches)"
+  },
+  {
+    "snapshot_id": "SNAP-C023",
+    "related_case_id": "C023",
+    "description": "ACL statement ordering blocks intended traffic",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show access-lists 103"
+    ],
+    "raw_text": "R1# show access-lists 103\nExtended IP access list 103\n    10 deny ip any any (2841 matches)\n    20 deny tcp any any eq 23 (0 matches)\n    30 permit ip any any (0 matches)"
+  },
+  {
+    "snapshot_id": "SNAP-C024",
+    "related_case_id": "C024",
+    "description": "ACL applied to wrong interface",
+    "hosts": [],
+    "interfaces": [
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0.10",
+        "acl_in": "104"
+      },
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0.50"
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show running-config | include interface|ip access-group"
+    ],
+    "raw_text": "R1# show running-config | include interface|ip access-group\ninterface GigabitEthernet0/0.10\n ip access-group 104 in\ninterface GigabitEthernet0/0.50\n!--- no access-group applied ---"
+  },
+  {
+    "snapshot_id": "SNAP-C025",
+    "related_case_id": "C025",
+    "description": "Missing inside/outside interface designation",
+    "hosts": [],
+    "interfaces": [
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0.10",
+        "ip": "192.168.10.1",
+        "status": "up",
+        "protocol": "up",
+        "role": "gateway",
+        "vlan": 10
+      },
+      {
+        "device": "R1",
+        "name": "Serial0/1/0",
+        "ip": "203.0.113.1",
+        "status": "up",
+        "protocol": "up",
+        "role": "routed"
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show running-config | include ip nat",
+      "R1: show ip interface brief | include GigabitEthernet0/0.10|Serial0/1/0"
+    ],
+    "raw_text": "R1# show ip nat statistics\nTotal active translations: 0\nR1# show running-config | include ip nat\nip nat inside source list 1 interface Serial0/1/0 overload\nR1# show ip interface brief | include GigabitEthernet0/0.10|Serial0/1/0\nGigabitEthernet0/0.10   192.168.10.1   YES manual up   up\nSerial0/1/0             203.0.113.1    YES manual up   up"
+  },
+  {
+    "snapshot_id": "SNAP-C026",
+    "related_case_id": "C026",
+    "description": "NAT ACL wildcard mask typo",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show access-lists 1",
+      "R1: show ip nat translations"
+    ],
+    "raw_text": "R1# show access-lists 1\nStandard IP access list 1\n    10 permit 192.168.10.0 0.0.0.255 (1284 matches)\n    20 permit 192.168.30.0 0.0.0.0 (0 matches)\nR1# show ip nat translations\nPro Inside global    Inside local    Outside local   Outside global\ntcp 203.0.113.1:1024 192.168.10.5:1024  93.184.216.34:80  93.184.216.34:80"
+  },
+  {
+    "snapshot_id": "SNAP-C027",
+    "related_case_id": "C027",
+    "description": "Static NAT port conflict",
+    "hosts": [],
+    "interfaces": [],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show running-config | include ip nat inside source static"
+    ],
+    "raw_text": "R1# show running-config | include ip nat inside source static\nip nat inside source static tcp 192.168.99.20 80 203.0.113.1 80\nip nat inside source static tcp 192.168.99.30 80 203.0.113.1 80"
+  },
+  {
+    "snapshot_id": "SNAP-C028",
+    "related_case_id": "C028",
+    "description": "NAT overload rule references wrong outside interface",
+    "hosts": [],
+    "interfaces": [
+      {
+        "device": "R1",
+        "name": "Serial0/1/0",
+        "ip": "203.0.113.1",
+        "status": "up",
+        "protocol": "up",
+        "role": "routed"
+      },
+      {
+        "device": "R1",
+        "name": "Serial0/2/0",
+        "status": "administratively down",
+        "protocol": "down"
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show running-config | include ip nat inside source",
+      "R1: show ip interface brief | include Serial"
+    ],
+    "raw_text": "R1# show running-config | include ip nat inside source\nip nat inside source list 1 interface Serial0/2/0 overload\nR1# show ip interface brief | include Serial\nSerial0/1/0             203.0.113.1     YES manual up                    up\nSerial0/2/0             unassigned      YES unset  administratively down down"
+  },
+  {
+    "snapshot_id": "SNAP-C029",
+    "related_case_id": "C029",
+    "description": "Security/passphrase mismatch",
+    "hosts": [],
+    "interfaces": [
+      {
+        "device": "AP",
+        "name": "Dot11Radio0"
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "AP: show running-config"
+    ],
+    "raw_text": "AP> show running-config\ninterface Dot11Radio0\n ssid CorpWiFi\n  authentication open\n  wpa-psk ascii 0 N3tSage2026!\nLaptop-A: association status = AUTH_FAILED (WPA handshake rejected)"
+  },
+  {
+    "snapshot_id": "SNAP-C030",
+    "related_case_id": "C030",
+    "description": "SSID mismatch with hidden network",
+    "hosts": [],
+    "interfaces": [
+      {
+        "device": "AP",
+        "name": "Dot11Radio1"
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "AP: show running-config"
+    ],
+    "raw_text": "AP> show running-config\ninterface Dot11Radio1\n ssid CorpWiFi-5G\n  guest-mode\n!--- guest-mode present means broadcast enabled? no -- 'no guest-mode' would hide it ---\n no guest-mode\nLaptop-B saved profile SSID: \"CorpWifi_5G\" (underscore, wrong case)"
+  },
+  {
+    "snapshot_id": "SNAP-C031",
+    "related_case_id": "C031",
+    "description": "SSID mapped to wrong VLAN",
+    "hosts": [],
+    "interfaces": [
+      {
+        "device": "AP",
+        "name": "Dot11Radio0"
+      },
+      {
+        "device": "AP",
+        "name": "Dot11Radio1"
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "AP: show running-config"
+    ],
+    "raw_text": "AP> show running-config\ninterface Dot11Radio0\n ssid CorpWiFi\n  vlan 50\ninterface Dot11Radio1\n ssid GuestWiFi\n  vlan 50"
+  },
+  {
+    "snapshot_id": "SNAP-C032",
+    "related_case_id": "C032",
+    "description": "Guest SSID not isolated from internal VLAN",
+    "hosts": [],
+    "interfaces": [
+      {
+        "device": "R1",
+        "name": "GigabitEthernet0/0.50"
+      }
+    ],
+    "vlan_db": {},
+    "routes": {},
+    "expected_routes": {},
+    "arp": [],
+    "parsed_commands": [
+      "R1: show ip interface gi0/0.50",
+      "R1: show access-lists 150"
+    ],
+    "raw_text": "R1# show ip interface gi0/0.50\n  Inbound  access list is not set\nR1# show access-lists 150\nExtended IP access list 150\n    10 deny ip 192.168.50.0 0.0.0.255 192.168.99.0 0.0.0.255\n    20 permit ip any any"
+  }
+]

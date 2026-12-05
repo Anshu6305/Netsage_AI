@@ -1,0 +1,50 @@
+{
+  "case_id": "PT-DHCP-001",
+  "title": "DHCP service globally disabled on the router",
+  "provenance": "verified_packet_tracer",
+  "provenance_note": "Built and broken in Cisco Packet Tracer on 2026-08-25. Twelve screenshots of the live session are supplied in screenshots/. The command output in evidence/ was transcribed verbatim from those screenshots; screenshots/MANIFEST.md records which screenshot each block came from. This is the only case in the dataset with this provenance tier.",
+  "captured_on": "2026-08-25",
+  "captured_with": "Cisco Packet Tracer",
+  "pkt_file_available": false,
+  "pkt_file_note": "No .pkt file was supplied and none can be generated from outside Packet Tracer. commands.txt plus lab_spec.md reproduce the topology exactly in a few minutes.",
+  "category": "DHCP",
+  "severity": "Critical",
+  "difficulty": "easy",
+  "osi_layer": "Layer 7",
+  "concept_tag": "DHCP service globally disabled",
+  "devices": [
+    {"name": "Router0", "model": "Cisco 1841", "role": "router / DHCP server",
+     "interfaces": [{"name": "FastEthernet0/0", "ip": "192.168.10.1", "mask": "255.255.255.0", "status": "up/up"}]},
+    {"name": "Switch0", "model": "Cisco 2960-24TT", "role": "access switch",
+     "interfaces": [{"name": "FastEthernet0/1", "vlan": 1, "status": "up"}]},
+    {"name": "PC0", "model": "PC-PT", "role": "DHCP client",
+     "interfaces": [{"name": "FastEthernet0", "addressing": "DHCP"}]}
+  ],
+  "cabling": "PC0 -> Switch0 (copper straight-through) -> Router0 Fa0/0 (copper straight-through)",
+  "fault_injected": "no service dhcp",
+  "fault_injected_at": "global configuration mode on Router0",
+  "observed_symptom": "PC0 Desktop > IP Configuration > DHCP returns 'DHCP request failed.' and no address is assigned.",
+  "expected_diagnosis": "DHCP service is globally disabled on the router (`no service dhcp`), so the router will not answer DHCP DISCOVER even though the pool TESTPOOL is present and correctly configured.",
+  "expected_rule_finding": {
+    "check": "dhcp_service_disabled",
+    "status": "FAIL",
+    "severity": "CRITICAL"
+  },
+  "expected_fix": "Router0: configure terminal -> service dhcp -> end",
+  "verification_command": "show running-config | include service dhcp",
+  "expected_verification": "The line 'no service dhcp' is gone from the running configuration, and PC0's Desktop > IP Configuration > DHCP now reports 'DHCP request successful.' with an address in 192.168.10.0/24 and gateway 192.168.10.1.",
+  "evidence_files": {
+    "broken_state": "evidence/router_broken_state.txt",
+    "healthy_baseline": "evidence/router_healthy_baseline.txt",
+    "switch_support": "evidence/switch_port_status.txt"
+  },
+  "primary_evidence_screenshot": "screenshots/09_PRIMARY_EVIDENCE_broken_state.png",
+  "original_instructions": "commands.txt",
+  "screenshot_manifest": "screenshots/MANIFEST.md",
+  "screenshot_count": 12,
+  "notes": [
+    "'Leased addresses : 1' in the broken-state pool output is the stale lease PC0 obtained before the fault. It is not evidence that DHCP is still working.",
+    "The %DHCPD-4-PING_CONFLICT message visible in screenshot 06 relates to the pre-fault lease and is unrelated to the injected fault.",
+    "Screenshots 10 and 11 came from an earlier NetSage build that is not part of this repository. They record the expected verdict, not the behaviour of the current application."
+  ]
+}

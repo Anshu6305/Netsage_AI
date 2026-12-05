@@ -1,0 +1,8 @@
+! NetSage AI evidence capture -- C006 (Gateway / Gateway subinterface down)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+R1# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0      unassigned      YES unset  up                    up
+GigabitEthernet0/0.10   192.168.10.1    YES manual administratively down down
+GigabitEthernet0/0.20   192.168.20.1    YES manual up                    up

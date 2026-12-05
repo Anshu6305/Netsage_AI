@@ -1,0 +1,13 @@
+! Evidence for C020 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+R1# show running-config | section router ospf
+router ospf 1
+ passive-interface Serial0/0/0
+ network 10.0.0.0 0.0.0.3 area 0
+ network 192.168.20.0 0.0.0.255 area 0
+R2# show ip route
+     10.0.0.0/30 is directly connected, Serial0/0/0
+     203.0.113.0/24 is directly connected, GigabitEthernet0/0
+R2# show ip ospf neighbor
+(no output -- adjacency never reaches FULL)

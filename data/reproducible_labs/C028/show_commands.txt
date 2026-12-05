@@ -1,0 +1,11 @@
+# Evidence-collection commands for C028
+# Run these on the devices named in topology.md once the fault is in place.
+
+show running-config | include ip nat inside source
+show ip interface brief | include Serial
+
+# Next command NetSage recommends after the diagnosis:
+show ip interface brief
+
+# Verification command, after the fix:
+show ip nat translations

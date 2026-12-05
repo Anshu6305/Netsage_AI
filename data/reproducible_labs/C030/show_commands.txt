@@ -1,0 +1,10 @@
+# Evidence-collection commands for C030
+# Run these on the devices named in topology.md once the fault is in place.
+
+show running-config
+
+# Next command NetSage recommends after the diagnosis:
+show dot11 associations  (and re-read the AP's configured SSID string exactly)
+
+# Verification command, after the fix:
+show dot11 associations

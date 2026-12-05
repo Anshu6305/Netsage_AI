@@ -1,0 +1,12 @@
+# Evidence-collection commands for C018
+# Run these on the devices named in topology.md once the fault is in place.
+
+show ip ospf neighbor
+show running-config | section router ospf
+show ip route
+
+# Next command NetSage recommends after the diagnosis:
+show ip ospf interface serial0/0/0
+
+# Verification command, after the fix:
+show ip ospf neighbor

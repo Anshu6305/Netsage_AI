@@ -1,0 +1,20 @@
+! NetSage AI evidence capture -- C005 (Gateway / Wrong default gateway on host)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+PC-C> show ip
+IP Address......................: 192.168.10.15
+Subnet Mask......................: 255.255.255.0
+Default Gateway..................: 192.168.10.254
+PC-C> ping 192.168.10.254
+Request timed out. (4/4 lost)
+PC-C> ping 192.168.10.1
+Reply from 192.168.10.1: bytes=32 time=1ms TTL=255
+R1# show ip interface brief
+Interface              IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0     unassigned      YES unset  up                    up
+GigabitEthernet0/0.10  192.168.10.1    YES manual up                    up
+GigabitEthernet0/0.20  192.168.20.1    YES manual up                    up
+R1# show running-config interface gi0/0.10
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0

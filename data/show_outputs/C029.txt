@@ -1,0 +1,9 @@
+! NetSage AI evidence capture -- C029 (Wireless / Security/passphrase mismatch)
+! SYNTHETIC lab scenario, authored for this project. Not captured from a live device.
+!
+AP> show running-config
+interface Dot11Radio0
+ ssid CorpWiFi
+  authentication open
+  wpa-psk ascii 0 N3tSage2026!
+Laptop-A: association status = AUTH_FAILED (WPA handshake rejected)

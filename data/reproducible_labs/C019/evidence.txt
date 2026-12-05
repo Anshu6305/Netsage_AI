@@ -1,0 +1,7 @@
+! Evidence for C019 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+R1# show ip route static
+S    172.16.5.0/24 [1/0] via 10.0.0.6
+R1# ping 10.0.0.6
+Request timed out. (4/4 lost) -- not a valid neighbor address

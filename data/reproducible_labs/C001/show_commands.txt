@@ -1,0 +1,12 @@
+# Evidence-collection commands for C001
+# Run these on the devices named in topology.md once the fault is in place.
+
+show vlan brief
+show interfaces fa0/5 switchport
+show ip
+
+# Next command NetSage recommends after the diagnosis:
+show running-config | section vlan
+
+# Verification command, after the fix:
+show vlan brief

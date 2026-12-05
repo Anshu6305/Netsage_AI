@@ -1,0 +1,10 @@
+! Evidence for C026 — provenance: reproducible_lab_scenario
+! Authored for this project; not captured from a device.
+!
+R1# show access-lists 1
+Standard IP access list 1
+    10 permit 192.168.10.0 0.0.0.255 (1284 matches)
+    20 permit 192.168.30.0 0.0.0.0 (0 matches)
+R1# show ip nat translations
+Pro Inside global    Inside local    Outside local   Outside global
+tcp 203.0.113.1:1024 192.168.10.5:1024  93.184.216.34:80  93.184.216.34:80
